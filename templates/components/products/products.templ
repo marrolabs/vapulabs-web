@@ -1,67 +1,63 @@
 package products
 
-import "github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+import (
+	"fmt"
+	"github.com/nelsonmarro/vapulabs-web/internal/catalog"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+)
 
+// Sección de la home: producto destacado + enlace al catálogo.
 templ Products() {
-	<section id="aplicaciones" class="py-24 md:py-32 relative">
-		<div class="container mx-auto px-6">
-			@brand.SectionHeader("Producto", "Verith: tu contabilidad y facturación SRI, en tu propio equipo.", "Para pequeños negocios que quieren dejar las hojas de cálculo y cumplir con el SRI sin depender de la nube.")
-			<div class="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-center reveal">
-				<!-- Captura real -->
-				<a href="/products/verith" class="group block relative rounded-2xl border border-fg/10 bg-surface p-2 shadow-2xl light:shadow-xl overflow-hidden" aria-label="Ver Verith en detalle">
-					<img
-						src="/static/img/accountableholo/pestana_summary_modo_obscuro.png"
-						alt="Panel principal de Verith con ingresos, gastos y control de presupuestos"
-						loading="lazy"
-						class="w-full rounded-xl transition-transform duration-700 group-hover:scale-[1.02]"
-					/>
-					<span class="absolute top-5 left-5 font-mono text-[10px] uppercase tracking-widest bg-bg/80 backdrop-blur px-2.5 py-1 rounded-md text-fg-muted border border-fg/10">Captura real</span>
-				</a>
-				<!-- Beneficios -->
-				<div>
-					<p class="font-mono text-xs uppercase tracking-widest text-fg-subtle mb-3">by Marro Labs</p>
-					<ul class="space-y-5">
-						<li class="flex gap-4">
-							<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold">✓</span>
-							<div>
-								<p class="font-semibold text-fg">Facturación electrónica ilimitada</p>
-								<p class="text-sm text-fg-muted">Facturas, notas de crédito y retenciones autorizadas por el SRI.</p>
-							</div>
-						</li>
-						<li class="flex gap-4">
-							<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold">✓</span>
-							<div>
-								<p class="font-semibold text-fg">Caja, bancos e inventario en un solo lugar</p>
-								<p class="text-sm text-fg-muted">Varias cuentas, conciliación bancaria e inventario con Kardex a costo promedio.</p>
-							</div>
-						</li>
-						<li class="flex gap-4">
-							<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold">✓</span>
-							<div>
-								<p class="font-semibold text-fg">Tus datos se quedan contigo</p>
-								<p class="text-sm text-fg-muted">Base de datos local en tu equipo, sin depender de internet.</p>
-							</div>
-						</li>
-						<li class="flex gap-4">
-							<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold">✓</span>
-							<div>
-								<p class="font-semibold text-fg">Reportes para tu contador</p>
-								<p class="text-sm text-fg-muted">Exporta a PDF o Excel en segundos.</p>
-							</div>
-						</li>
-					</ul>
-					<div class="mt-9 pt-7 border-t border-fg/10 flex flex-wrap items-end justify-between gap-6">
+	if len(catalog.Products) > 0 {
+		<section id="productos" class="py-24 md:py-32 relative">
+			<div class="container mx-auto px-6">
+				@brand.SectionHeader("Productos", catalog.Products[0].Headline, catalog.Products[0].Summary)
+				@ProductShowcase(catalog.Products[0])
+				@brand.SeeAll("/productos", "Ver todos los productos")
+			</div>
+		</section>
+	}
+}
+
+// Ficha de producto: captura real + beneficios + precio.
+templ ProductShowcase(p catalog.Product) {
+	<div class="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-center reveal">
+		<a href={ templ.SafeURL(p.DetailURL) } class="group block relative rounded-2xl border border-fg/10 bg-surface p-2 shadow-2xl light:shadow-xl overflow-hidden" aria-label={ "Ver " + p.Name + " en detalle" }>
+			<img
+				src={ p.Image }
+				alt={ p.ImageAlt }
+				loading="lazy"
+				class="w-full rounded-xl transition-transform duration-700 group-hover:scale-[1.02]"
+			/>
+			<span class="absolute top-5 left-5 font-mono text-[10px] uppercase tracking-widest bg-bg/80 backdrop-blur px-2.5 py-1 rounded-md text-fg-muted border border-fg/10">Captura real</span>
+		</a>
+		<div>
+			<p class="font-mono text-xs uppercase tracking-widest text-fg-subtle mb-3">{ p.Category } · { p.Market }</p>
+			<ul class="space-y-5">
+				for _, f := range p.Features {
+					<li class="flex gap-4">
+						<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold">✓</span>
 						<div>
-							<p class="font-mono text-xs uppercase tracking-widest text-marro-red mb-1">15 días gratis</p>
-							<p class="text-fg"><span class="font-display text-3xl font-semibold">$9,99</span> <span class="text-fg-muted text-sm">/ mes, desde</span></p>
+							<p class="font-semibold text-fg">{ f.Title }</p>
+							<p class="text-sm text-fg-muted">{ f.Text }</p>
 						</div>
-						<div class="flex gap-3">
-							<a href="/products/verith/download" class="px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-marro-red transition-colors">Probar gratis</a>
-							<a href="/products/verith" class="px-5 py-3 rounded-xl bg-marro-red text-white text-sm font-semibold hover:bg-marro-ember transition-colors">Ver Verith</a>
-						</div>
-					</div>
+					</li>
+				}
+			</ul>
+			<div class="mt-9 pt-7 border-t border-fg/10 flex flex-wrap items-end justify-between gap-6">
+				<div>
+					if p.TrialDays > 0 {
+						<p class="font-mono text-xs uppercase tracking-widest text-marro-red mb-1">{ fmt.Sprintf("%d días gratis", p.TrialDays) }</p>
+					}
+					<p class="text-fg"><span class="font-display text-3xl font-semibold">{ p.PriceFrom }</span> <span class="text-fg-muted text-sm">{ p.PricePeriod }</span></p>
+				</div>
+				<div class="flex gap-3">
+					if p.TrialURL != "" {
+						<a href={ templ.SafeURL(p.TrialURL) } class="px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-marro-red transition-colors">Probar gratis</a>
+					}
+					<a href={ templ.SafeURL(p.DetailURL) } class="px-5 py-3 rounded-xl bg-marro-red text-white text-sm font-semibold hover:bg-marro-ember transition-colors">{ "Ver " + p.Name }</a>
 				</div>
 			</div>
 		</div>
-	</section>
+	</div>
 }

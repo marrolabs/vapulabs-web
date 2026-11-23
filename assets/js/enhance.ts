@@ -84,7 +84,18 @@ function setupConsole(): void {
     io.observe(root);
 }
 
+// Marca el enlace del menú que corresponde a la página actual.
+function setupActivePage(): void {
+    document.querySelectorAll<HTMLAnchorElement>('[data-page]').forEach((link) => {
+        if (window.location.pathname.startsWith(link.dataset.page ?? '\0')) {
+            link.classList.add('text-marro-red');
+            link.setAttribute('aria-current', 'page');
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    setupActivePage();
     setupReveal();
     setupActiveNav();
     setupConsole();

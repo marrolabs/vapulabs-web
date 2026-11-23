@@ -19,10 +19,11 @@ templ Header() {
 				@brand.Logo()
 			</a>
 			<!-- Desktop Navigation -->
-			<nav class="hidden md:flex space-x-7 font-mono text-xs uppercase tracking-[0.15em] items-center text-fg-muted">
-				<a href="/#aplicaciones" data-nav="aplicaciones" class="hover:text-marro-red transition-colors">Verith</a>
+			<nav class="hidden lg:flex space-x-6 font-mono text-xs uppercase tracking-[0.15em] items-center text-fg-muted">
+				<a href="/productos" data-page="/productos" class="hover:text-marro-red transition-colors">Productos</a>
+				<a href="/proyectos" data-page="/proyectos" class="hover:text-marro-red transition-colors">Proyectos</a>
 				<a href="/#servicios" data-nav="servicios" class="hover:text-marro-red transition-colors">Servicios</a>
-				<a href="/#proyectos" data-nav="proyectos" class="hover:text-marro-red transition-colors">Proyectos</a>
+				<a href="/#ia" data-nav="ia" class="hover:text-marro-red transition-colors">IA</a>
 				<a href="/#proceso" data-nav="proceso" class="hover:text-marro-red transition-colors">Proceso</a>
 				<!-- Docs Dropdown -->
 				<div class="relative group">
@@ -58,7 +59,7 @@ templ Header() {
 				@brand.ThemeToggle("-ml-2")
 			</nav>
 			<!-- Mobile Controls -->
-			<div class="md:hidden flex items-center gap-1 relative z-[1000]" data-show="!$isMobileMenuOpen">
+			<div class="lg:hidden flex items-center gap-1 relative z-[1000]" data-show="!$isMobileMenuOpen">
 				@brand.ThemeToggle("")
 				<button
 					type="button"
@@ -74,7 +75,7 @@ templ Header() {
 		</div>
 		<!-- Fullscreen Mobile Menu Overlay -->
 		<div
-			class="fixed inset-0 z-[2000] min-h-screen w-screen bg-bg md:hidden flex flex-col transition-transform duration-300 ease-in-out transform"
+			class="fixed inset-0 z-[2000] min-h-screen w-screen bg-bg lg:hidden flex flex-col transition-transform duration-300 ease-in-out transform"
 			data-show="$isMobileMenuOpen"
 			data-class='{"translate-x-0": $isMobileMenuOpen, "translate-x-full": !$isMobileMenuOpen}'
 		>
@@ -97,20 +98,25 @@ templ Header() {
 			<div class="flex-1 overflow-y-auto px-10 py-12 bg-bg">
 				<nav class="flex flex-col space-y-10">
 					<a
-						href="/#aplicaciones"
+						href="/productos"
 						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
-					>Verith</a>
+					>Productos</a>
+					<a
+						href="/proyectos"
+						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
+						data-on:click="$isMobileMenuOpen = false"
+					>Proyectos</a>
 					<a
 						href="/#servicios"
 						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
 					>Servicios</a>
 					<a
-						href="/#proyectos"
+						href="/#ia"
 						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"
 						data-on:click="$isMobileMenuOpen = false"
-					>Proyectos</a>
+					>Inteligencia artificial</a>
 					<a
 						href="/#proceso"
 						class="text-xl font-bold text-fg uppercase tracking-widest hover:text-marro-red transition-colors"

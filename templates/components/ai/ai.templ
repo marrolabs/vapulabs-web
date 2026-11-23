@@ -1,0 +1,55 @@
+package ai
+
+import "github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+
+type pattern struct {
+	Name string
+	Text string
+}
+
+var patterns = []pattern{
+	{Name: "Agentes con herramientas", Text: "Agentes que consultan tus sistemas, ejecutan acciones y completan tareas de varios pasos."},
+	{Name: "Orquestación de agentes", Text: "Varios agentes especializados que se reparten el trabajo y revisan los resultados entre sí."},
+	{Name: "Respuestas sobre tus documentos", Text: "Búsqueda aumentada (RAG) para responder con tu propia información, citando la fuente."},
+	{Name: "Integración vía MCP", Text: "Conectamos la IA con tus bases de datos, APIs y aplicaciones con el estándar Model Context Protocol."},
+	{Name: "Evaluación y supervisión", Text: "Pruebas continuas de calidad, control de costos y aprobación humana en las decisiones sensibles."},
+}
+
+var useCases = []string{
+	"Atención al cliente que responde con tu información y deriva a una persona cuando hace falta",
+	"Lectura y extracción de datos de facturas, contratos y formularios",
+	"Reportes y resúmenes que se generan solos a partir de tus sistemas",
+	"Asistentes internos que buscan en tus documentos y procedimientos",
+}
+
+templ AI() {
+	<section id="ia" class="py-24 md:py-32 relative border-t border-fg/5 overflow-hidden">
+		<div class="container mx-auto px-6">
+			@brand.SectionHeader("Inteligencia artificial", "IA aplicada a tu negocio, no como experimento.", "Diseñamos soluciones con los patrones agénticos más recientes, integradas con los sistemas que ya usas y con controles para que funcionen en producción.")
+			<div class="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-14 items-start">
+				<!-- Patrones -->
+				<ul class="grid sm:grid-cols-2 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10">
+					for i, p := range patterns {
+						<li class={ "reveal bg-bg p-7", templ.KV("sm:col-span-2", i == len(patterns)-1) }>
+							<p class="font-mono text-[11px] uppercase tracking-widest text-marro-red mb-3">{ p.Name }</p>
+							<p class="text-fg-soft leading-relaxed">{ p.Text }</p>
+						</li>
+					}
+				</ul>
+				<!-- Casos de uso -->
+				<div class="reveal rounded-2xl border border-fg/10 bg-surface/70 backdrop-blur-sm p-8">
+					<p class="font-display text-xl font-semibold text-fg mb-6">Dónde suele aportar más</p>
+					<ul class="space-y-4">
+						for _, u := range useCases {
+							<li class="flex gap-3 text-fg-muted leading-relaxed"><span class="text-marro-red font-bold">✓</span>{ u }</li>
+						}
+					</ul>
+					<a href="#contacto" class="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-marro-red text-white text-sm font-semibold hover:bg-marro-ember transition-colors">
+						Explorar un caso de IA
+						<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path></svg>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+}

@@ -3,6 +3,7 @@ package pages
 import (
 	"github.com/nelsonmarro/vapulabs-web/templates"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/about"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/ai"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/faq"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
@@ -15,12 +16,13 @@ import (
 )
 
 templ Home() {
-	@templates.MainLayout("Marro Labs | Software a medida para empresas de Ecuador") {
+	@templates.MainLayout("Marro Labs | Software a medida e inteligencia artificial") {
 		@header.Header()
 		<main>
 			@hero.Hero()
 			@products.Products()
 			@services.Services()
+			@ai.AI()
 			@portfolio.Portfolio()
 			@process.Process()
 			@about.Manifesto()

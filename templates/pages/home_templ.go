@@ -11,6 +11,7 @@ import templruntime "github.com/a-h/templ/runtime"
 import (
 	"github.com/nelsonmarro/vapulabs-web/templates"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/about"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/ai"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/faq"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
@@ -75,6 +76,10 @@ func Home() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
+			templ_7745c5c3_Err = ai.AI().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 			templ_7745c5c3_Err = portfolio.Portfolio().Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -113,7 +118,7 @@ func Home() templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = templates.MainLayout("Marro Labs | Software a medida para empresas de Ecuador").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = templates.MainLayout("Marro Labs | Software a medida e inteligencia artificial").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

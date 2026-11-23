@@ -31,7 +31,7 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"relative pt-20 pb-20 overflow-hidden min-h-screen\"><!-- Background Elements --><div class=\"absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-marro-red/10 to-transparent pointer-events-none\"></div><div class=\"absolute top-40 right-0 w-[500px] h-[500px] bg-marro-red/5 rounded-full blur-[100px] -z-10\"></div><div class=\"container mx-auto px-6 relative z-10\"><!-- Breadcrumb --><div class=\"flex items-center space-x-2 text-sm text-fg-subtle mb-8\"><a href=\"/\" class=\"hover:text-marro-red transition-colors\">Inicio</a> <span>/</span> <a href=\"/#aplicaciones\" class=\"hover:text-marro-red transition-colors\">Apps</a> <span>/</span> <span class=\"text-fg-soft\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"relative pt-20 pb-20 overflow-hidden min-h-screen\"><!-- Background Elements --><div class=\"absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-marro-red/10 to-transparent pointer-events-none\"></div><div class=\"absolute top-40 right-0 w-[500px] h-[500px] bg-marro-red/5 rounded-full blur-[100px] -z-10\"></div><div class=\"container mx-auto px-6 relative z-10\"><!-- Breadcrumb --><div class=\"flex items-center space-x-2 text-sm text-fg-subtle mb-8\"><a href=\"/\" class=\"hover:text-marro-red transition-colors\">Inicio</a> <span>/</span> <a href=\"/productos\" class=\"hover:text-marro-red transition-colors\">Productos</a> <span>/</span> <span class=\"text-fg-soft\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

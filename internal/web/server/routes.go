@@ -28,6 +28,10 @@ func (s *Server) getRoutes() http.Handler {
 	homeHandler := handlers.NewHomeHandler()
 	mux.Get("/", homeHandler.ServeHTTP)
 
+	catalogHandler := handlers.NewCatalogHandler()
+	mux.Get("/productos", catalogHandler.ServeProducts)
+	mux.Get("/proyectos", catalogHandler.ServeProjects)
+
 	productHandler := handlers.NewProductHandler()
 	mux.Get("/products/{id}", productHandler.ServeHTTP)
 	mux.Get("/products/{id}/pricing", productHandler.ServePricing)

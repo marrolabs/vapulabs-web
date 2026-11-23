@@ -20,6 +20,7 @@ var items = []item{
 	{Q: "¿Cuánto tiempo toma?", A: "Un sistema pequeño puede estar listo en pocas semanas; uno más grande, en algunos meses. La propuesta incluye un cronograma y entregamos por etapas para que veas avances desde el inicio."},
 	{Q: "¿Qué pasa después de la entrega?", A: "Capacitamos a tu equipo y seguimos disponibles para ajustes y soporte. Si lo necesitas, acordamos un plan de mantenimiento mensual."},
 	{Q: "¿Mis datos están seguros?", A: "Priorizamos soluciones donde la información queda bajo tu control. En Verith, por ejemplo, la base de datos vive en tu propio equipo."},
+	{Q: "¿Qué pasa con mis datos si uso IA?", A: "Definimos contigo qué información puede ver cada agente, usamos proveedores que no entrenan modelos con tus datos y, cuando hace falta, mantenemos los datos sensibles en tus propios servidores. Las decisiones importantes siempre pueden pasar por una aprobación humana."},
 	{Q: "¿Puedo probar Verith antes de comprarlo?", A: "Sí. Puedes descargarlo y usarlo gratis durante 15 días, con todas sus funciones."},
 }
 
@@ -64,7 +65,7 @@ func FAQ() templ.Component {
 			var templ_7745c5c3_Var2 string
 			templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(it.Q)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/faq/faq.templ`, Line: 26, Col: 13}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/faq/faq.templ`, Line: 27, Col: 13}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 			if templ_7745c5c3_Err != nil {
@@ -77,7 +78,7 @@ func FAQ() templ.Component {
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(it.A)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/faq/faq.templ`, Line: 29, Col: 64}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/faq/faq.templ`, Line: 30, Col: 64}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
