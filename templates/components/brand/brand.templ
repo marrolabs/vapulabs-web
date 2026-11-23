@@ -13,7 +13,7 @@ templ Logo() {
 	<span class="flex items-center gap-2.5">
 		@Mark("h-8 w-8 shrink-0")
 		<span class="font-display text-xl leading-none">
-			<span class="font-extrabold text-fg">MARRO</span>
+			<span class="font-bold text-fg">MARRO</span>
 			<span class="font-normal text-marro-red">Labs</span>
 		</span>
 	</span>
@@ -42,7 +42,7 @@ templ SectionHeader(eyebrow, title, subtitle string) {
 			<span class="h-px w-8 bg-marro-red"></span>
 			{ eyebrow }
 		</p>
-		<h2 class="text-3xl md:text-5xl font-extrabold text-fg leading-[1.1]">{ title }</h2>
+		<h2 class="text-3xl md:text-5xl font-semibold text-fg leading-[1.1]">{ title }</h2>
 		if subtitle != "" {
 			<p class="mt-5 text-lg text-fg-muted leading-relaxed">{ subtitle }</p>
 		}

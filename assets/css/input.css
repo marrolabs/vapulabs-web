@@ -10,9 +10,9 @@
     --color-marro-blood: #450a0a;
     --color-marro-steel: #a3a3a3;
 
-    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Archivo", "IBM Plex Sans", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
 /* Colores semánticos: cambian según el tema activo */
@@ -53,10 +53,13 @@
         color-scheme: light;
     }
 
-    /* Titulares: Archivo expandida, sólida */
+    /* Titulares: Geist con tracking ajustado */
     h1, h2, h3, .font-display {
         font-family: var(--font-display);
-        font-stretch: 125%;
+        letter-spacing: -0.04em;
+    }
+
+    h3 {
         letter-spacing: -0.02em;
     }
 
