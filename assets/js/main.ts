@@ -1,2 +1,2 @@
-console.log("Hello from Vite + TS");
 import './carousel';
+import './enhance';

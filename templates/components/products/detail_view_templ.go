@@ -8,6 +8,8 @@ package products
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
+import "strconv"
+
 func DetailView(title, subtitle, price string, features []string, images []string, isDiscount bool, discountPrice string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -29,20 +31,20 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"relative pt-20 pb-20 overflow-hidden min-h-screen\"><!-- Background Elements --><div class=\"absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-emerald-900/20 to-transparent pointer-events-none\"></div><div class=\"absolute top-40 right-0 w-[500px] h-[500px] bg-vapula-copper/5 rounded-full blur-[100px] -z-10\"></div><div class=\"container mx-auto px-6 relative z-10\"><!-- Breadcrumb --><div class=\"flex items-center space-x-2 text-sm text-gray-500 mb-8\"><a href=\"/\" class=\"hover:text-vapula-neon transition-colors\">Inicio</a> <span>/</span> <a href=\"/#aplicaciones\" class=\"hover:text-vapula-neon transition-colors\">Apps</a> <span>/</span> <span class=\"text-gray-300\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"relative pt-20 pb-20 overflow-hidden min-h-screen\"><!-- Background Elements --><div class=\"absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-marro-red/10 to-transparent pointer-events-none\"></div><div class=\"absolute top-40 right-0 w-[500px] h-[500px] bg-marro-red/5 rounded-full blur-[100px] -z-10\"></div><div class=\"container mx-auto px-6 relative z-10\"><!-- Breadcrumb --><div class=\"flex items-center space-x-2 text-sm text-fg-subtle mb-8\"><a href=\"/\" class=\"hover:text-marro-red transition-colors\">Inicio</a> <span>/</span> <a href=\"/#aplicaciones\" class=\"hover:text-marro-red transition-colors\">Apps</a> <span>/</span> <span class=\"text-fg-soft\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(title)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 15, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 17, Col: 38}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</span></div><div class=\"grid lg:grid-cols-2 gap-12 lg:gap-20\"><!-- Left Column: Carousel & Description --><div><!-- Carousel Component --><div class=\"relative rounded-2xl overflow-hidden border border-white/10 group mb-8 bg-gray-900 aspect-video\" data-carousel>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</span></div><div class=\"grid lg:grid-cols-2 gap-12 lg:gap-20\"><!-- Left Column: Carousel & Description --><div><!-- Carousel Component --><div class=\"relative rounded-2xl overflow-hidden border border-fg/10 group mb-8 bg-elevated aspect-video\" data-carousel>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -55,7 +57,7 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(img)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 25, Col: 23}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 27, Col: 23}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 				if templ_7745c5c3_Err != nil {
@@ -66,9 +68,9 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var4 string
-				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(title + " screenshot " + string(i))
+				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(title + " captura " + strconv.Itoa(i+1))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 25, Col: 66}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 27, Col: 71}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 				if templ_7745c5c3_Err != nil {
@@ -79,12 +81,12 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, " <!-- Navigation Arrows --> <button data-prev class=\"absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-vapula-neon/80 text-white p-2 rounded-full backdrop-blur-sm transition-all z-20\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></button> <button data-next class=\"absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-vapula-neon/80 text-white p-2 rounded-full backdrop-blur-sm transition-all z-20\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path></svg></button><!-- Indicators --> <div class=\"absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-20\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, " <!-- Navigation Arrows --> <button data-prev class=\"absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-marro-red/80 text-white p-2 rounded-full backdrop-blur-sm transition-all z-20\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 19l-7-7 7-7\"></path></svg></button> <button data-next class=\"absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-marro-red/80 text-white p-2 rounded-full backdrop-blur-sm transition-all z-20\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5l7 7-7 7\"></path></svg></button><!-- Indicators --> <div class=\"absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-20\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for range images {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<button data-indicator class=\"w-2 h-2 rounded-full bg-gray-600 hover:bg-gray-400 transition-all\"></button>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<button data-carousel-dot class=\"w-2 h-2 rounded-full bg-fg/30 hover:bg-fg/60 transition-all\"></button>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -94,32 +96,32 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<!-- Fallback if no images --> <div class=\"flex items-center justify-center h-full text-gray-500\">No preview available</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<!-- Fallback if no images --> <div class=\"flex items-center justify-center h-full text-fg-subtle\">No preview available</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div><div class=\"prose prose-invert prose-lg max-w-none\"><h3 class=\"text-2xl font-bold text-white mb-4\">Descripción del Producto</h3><p class=\"text-gray-400 leading-relaxed\">¿Estás cansado de perder tiempo con hojas de cálculo complicadas o libretas que se pierden?  <strong class=\"text-vapula-neon\">Verith</strong> es la solución definitiva diseñada para pequeños empresarios que quieren claridad financiera y cumplir con el SRI sin complicaciones.</p><p class=\"text-gray-400 leading-relaxed mt-4\">Con una interfaz moderna, rápida y segura, podrás registrar cada movimiento de tu dinero, entender a dónde se va y planificar tu crecimiento. Ahora con <strong>Facturación Electrónica SRI</strong> integrada y actualizada a la normativa vigente.</p><h4 class=\"text-xl font-bold text-white mt-8 mb-4\">Características Destacadas</h4><ul class=\"space-y-2 text-gray-400\"><li><strong class=\"text-vapula-copper\">⚡ Facturación Electrónica SRI:</strong> Emisión ilimitada de facturas, notas de crédito y retenciones cumpliendo con la normativa 2026.</li><li><strong class=\"text-vapula-copper\">💼 Contabilidad del Negocio:</strong> Control total de tus ingresos y egresos con conciliación bancaria simplificada.</li><li><strong class=\"text-vapula-copper\">📊 Tablero Visual Inteligente:</strong> Deja de adivinar. Mira gráficos claros de tus Ingresos vs. Gastos.</li><li><strong class=\"text-vapula-copper\">🚦 Control de Presupuestos Proactivo:</strong> Define límites mensuales y recibe alertas visuales.</li><li><strong class=\"text-vapula-copper\">🔄 Pagos Recurrentes Automáticos:</strong> Configúralos una vez y el sistema los registrará por ti.</li><li><strong class=\"text-vapula-copper\">🔒 Tus Datos son TUYOS:</strong> Base de datos local, segura y privada</li><li><strong class=\"text-vapula-copper\">📄 Reportes Listos:</strong> Exporta a PDF o Excel en segundos para tu contador.</li></ul><!-- Documentation Card --><div class=\"mt-12 p-6 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between group hover:border-vapula-neon/30 transition-all duration-300\"><div class=\"flex items-center space-x-4\"><div class=\"p-3 rounded-xl bg-vapula-neon/10 text-vapula-neon\"><svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z\"></path></svg></div><div><h4 class=\"text-white font-bold\">¿Tienes dudas técnicas?</h4><p class=\"text-xs text-gray-500\">Explora guías detalladas sobre instalación y firma electrónica.</p></div></div><a href=\"https://docs.verith.naphsoft.dev\" target=\"_blank\" class=\"px-4 py-2 bg-darkbg-950 border border-white/10 text-white text-xs font-bold rounded-lg hover:border-vapula-neon transition-all\">Ir a Docs</a></div></div></div><!-- Right Column: Info & Purchase --><div class=\"lg:sticky lg:top-24 h-fit\"><div class=\"bg-darkbg-900 border border-white/5 rounded-3xl p-8 lg:p-10 shadow-2xl relative overflow-hidden\"><!-- Glow effect --><div class=\"absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-transparent via-vapula-neon to-transparent opacity-50\"></div><h1 class=\"text-3xl md:text-4xl font-bold text-white mb-2\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div><div class=\"prose prose-invert prose-lg max-w-none\"><h3 class=\"text-2xl font-bold text-fg mb-4\">Descripción del Producto</h3><p class=\"text-fg-muted leading-relaxed\">¿Estás cansado de perder tiempo con hojas de cálculo complicadas o libretas que se pierden?  <strong class=\"text-marro-red\">Verith</strong> es la solución definitiva diseñada para pequeños empresarios que quieren claridad financiera y cumplir con el SRI sin complicaciones.</p><p class=\"text-fg-muted leading-relaxed mt-4\">Con una interfaz moderna, rápida y segura, podrás registrar cada movimiento de tu dinero, entender a dónde se va y planificar tu crecimiento. Ahora con <strong>Facturación Electrónica SRI</strong> integrada y actualizada a la normativa vigente.</p><h4 class=\"text-xl font-bold text-fg mt-8 mb-4\">Características Destacadas</h4><ul class=\"space-y-2 text-fg-muted\"><li><strong class=\"text-marro-red\">⚡ Facturación Electrónica SRI:</strong> Emisión ilimitada de facturas, notas de crédito y retenciones cumpliendo con la normativa 2026.</li><li><strong class=\"text-marro-red\">💼 Contabilidad del Negocio:</strong> Control total de tus ingresos y egresos con conciliación bancaria simplificada.</li><li><strong class=\"text-marro-red\">📊 Tablero Visual Inteligente:</strong> Deja de adivinar. Mira gráficos claros de tus Ingresos vs. Gastos.</li><li><strong class=\"text-marro-red\">🚦 Control de Presupuestos Proactivo:</strong> Define límites mensuales y recibe alertas visuales.</li><li><strong class=\"text-marro-red\">🔄 Pagos Recurrentes Automáticos:</strong> Configúralos una vez y el sistema los registrará por ti.</li><li><strong class=\"text-marro-red\">🔒 Tus Datos son TUYOS:</strong> Base de datos local, segura y privada</li><li><strong class=\"text-marro-red\">📄 Reportes Listos:</strong> Exporta a PDF o Excel en segundos para tu contador.</li></ul><!-- Documentation Card --><div class=\"mt-12 p-6 rounded-2xl bg-fg/5 border border-fg/10 flex items-center justify-between group hover:border-marro-red/30 transition-all duration-300\"><div class=\"flex items-center space-x-4\"><div class=\"p-3 rounded-xl bg-marro-red/10 text-marro-red\"><svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z\"></path></svg></div><div><h4 class=\"text-fg font-bold\">¿Tienes dudas técnicas?</h4><p class=\"text-xs text-fg-subtle\">Explora guías detalladas sobre instalación y firma electrónica.</p></div></div><a href=\"https://docs.verith.naphsoft.dev\" target=\"_blank\" class=\"px-4 py-2 bg-bg border border-fg/10 text-fg text-xs font-bold rounded-lg hover:border-marro-red transition-all\">Ir a Docs</a></div></div></div><!-- Right Column: Info & Purchase --><div class=\"lg:sticky lg:top-24 h-fit\"><div class=\"bg-surface border border-fg/5 rounded-3xl p-8 lg:p-10 shadow-2xl relative overflow-hidden\"><!-- Glow effect --><div class=\"absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-transparent via-marro-red to-transparent opacity-50\"></div><p class=\"text-xs text-fg-subtle uppercase tracking-widest mb-2\">by Marro Labs</p><h1 class=\"text-3xl md:text-4xl font-bold text-fg mb-2\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(title)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 95, Col: 76}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 96, Col: 69}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</h1><p class=\"text-xl text-vapula-copper mb-6\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</h1><p class=\"text-xl text-marro-red mb-6\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(subtitle)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 96, Col: 63}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 97, Col: 55}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 		if templ_7745c5c3_Err != nil {
@@ -130,14 +132,14 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 			return templ_7745c5c3_Err
 		}
 		for _, feature := range features {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"flex items-start\"><div class=\"flex-shrink-0 h-6 w-6 rounded-full bg-vapula-neon/10 flex items-center justify-center mt-0.5\"><svg class=\"h-4 w-4 text-vapula-neon\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 13l4 4L19 7\"></path></svg></div><span class=\"ml-3 text-gray-300 text-sm\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"flex items-start\"><div class=\"flex-shrink-0 h-6 w-6 rounded-full bg-marro-red/10 flex items-center justify-center mt-0.5\"><svg class=\"h-4 w-4 text-marro-red\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 13l4 4L19 7\"></path></svg></div><span class=\"ml-3 text-fg-soft text-sm\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var7 string
 			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(feature)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 106, Col: 59}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/detail_view.templ`, Line: 106, Col: 58}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 			if templ_7745c5c3_Err != nil {
@@ -148,7 +150,7 @@ func DetailView(title, subtitle, price string, features []string, images []strin
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</div><div class=\"space-y-4\"><div class=\"grid grid-cols-2 gap-4\"><a href=\"/products/verith/download\" class=\"col-span-1 py-4 bg-transparent border border-vapula-neon text-vapula-neon hover:bg-vapula-neon hover:text-black font-bold rounded-xl transition-all duration-300 flex items-center justify-center text-center leading-tight\"><span>Prueba la App<br><span class=\"text-xs font-normal opacity-80\">15 días gratis</span></span></a> <a href=\"/products/verith/pricing\" class=\"col-span-1 py-4 bg-vapula-copper hover:bg-amber-600 text-white font-bold rounded-xl transition-all duration-300 copper-glow flex items-center justify-center\"><span>Comprar Licencia</span></a></div><a href=\"https://docs.verith.naphsoft.dev\" target=\"_blank\" class=\"w-full py-3 bg-white/5 border border-white/10 hover:bg-white/10 text-gray-300 font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group\"><svg class=\"w-4 h-4 mr-2 text-gray-500 group-hover:text-vapula-neon transition-colors\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253\"></path></svg> Ver Manual de Usuario</a><p class=\"text-center text-xs text-gray-500\">Pago seguro procesado por Lemon Squeezy</p></div></div></div></div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</div><div class=\"space-y-4\"><div class=\"grid grid-cols-2 gap-4\"><a href=\"/products/verith/download\" class=\"col-span-1 py-4 bg-transparent border border-marro-red text-marro-red hover:bg-marro-red hover:text-white font-bold rounded-xl transition-all duration-300 flex items-center justify-center text-center leading-tight\"><span>Prueba la App<br><span class=\"text-xs font-normal opacity-80\">15 días gratis</span></span></a> <a href=\"/products/verith/pricing\" class=\"col-span-1 py-4 bg-marro-red hover:bg-marro-ember text-white font-bold rounded-xl transition-all duration-300 glow-red-hover flex items-center justify-center\"><span>Comprar Licencia</span></a></div><a href=\"https://docs.verith.naphsoft.dev\" target=\"_blank\" class=\"w-full py-3 bg-fg/5 border border-fg/10 hover:bg-fg/10 text-fg-soft font-semibold rounded-xl transition-all duration-300 flex items-center justify-center group\"><svg class=\"w-4 h-4 mr-2 text-fg-subtle group-hover:text-marro-red transition-colors\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253\"></path></svg> Ver Manual de Usuario</a><p class=\"text-center text-xs text-fg-subtle\">Pago seguro procesado por Lemon Squeezy</p></div></div></div></div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

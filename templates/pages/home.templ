@@ -1,24 +1,33 @@
 package pages
 
 import (
-    "github.com/nelsonmarro/vapulabs-web/templates"
-    "github.com/nelsonmarro/vapulabs-web/templates/components/header"
-    "github.com/nelsonmarro/vapulabs-web/templates/components/hero"
-    "github.com/nelsonmarro/vapulabs-web/templates/components/about"
-    "github.com/nelsonmarro/vapulabs-web/templates/components/services"
-    "github.com/nelsonmarro/vapulabs-web/templates/components/products"
-    "github.com/nelsonmarro/vapulabs-web/templates/components/contact"
-    "github.com/nelsonmarro/vapulabs-web/templates/components/footer"
+	"github.com/nelsonmarro/vapulabs-web/templates"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/about"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/faq"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/header"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/hero"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/portfolio"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/process"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/products"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/services"
 )
 
 templ Home() {
-    @templates.MainLayout("NaphSoft | Ingeniería de Software") {
-        @header.Header()
-        @hero.Hero()
-        @about.Manifesto()
-        @services.Services()
-        @products.Products()
-        @contact.Contact()
-        @footer.Footer()
-    }
+	@templates.MainLayout("Marro Labs | Software a medida para empresas de Ecuador") {
+		@header.Header()
+		<main>
+			@hero.Hero()
+			@products.Products()
+			@services.Services()
+			@portfolio.Portfolio()
+			@process.Process()
+			@about.Manifesto()
+			@faq.FAQ()
+			@contact.Contact()
+		</main>
+		@footer.Footer()
+		@contact.WhatsAppFloat()
+	}
 }

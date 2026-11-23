@@ -1,0 +1,57 @@
+package portfolio
+
+import "github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+
+var borisFeatures = []string{
+	"Wiki con fichas de criaturas, personajes y universos",
+	"Buscador instantáneo que tolera errores de escritura",
+	"Panel propio para publicar contenido sin programar",
+	"Comunidad con votaciones semanales y duelos entre criaturas",
+}
+
+templ Portfolio() {
+	<section id="proyectos" class="py-24 md:py-32 relative border-t border-fg/5">
+		<div class="container mx-auto px-6">
+			@brand.SectionHeader("Proyecto reciente", "Wiki oficial y comunidad para BorisaoBlois.", "")
+			<div class="grid lg:grid-cols-[1fr_1.25fr] gap-12 lg:gap-16 items-center">
+				<!-- Descripción -->
+				<div class="reveal order-2 lg:order-1">
+					<p class="text-lg text-fg-muted leading-relaxed">
+						Diseñamos y desarrollamos la landing y la wiki de los universos animados que el YouTuber <strong class="text-fg font-semibold">BorisaoBlois</strong> cuenta en su canal: Colosos, Capitán de Galeón y Ellos Llegaron. Un espacio para que su audiencia explore cada historia y participe.
+					</p>
+					<ul class="mt-8 space-y-3">
+						for _, f := range borisFeatures {
+							<li class="flex gap-3 text-fg-soft"><span class="text-marro-red font-bold">✓</span>{ f }</li>
+						}
+					</ul>
+					<div class="mt-9 pt-6 border-t border-fg/10 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-widest text-fg-subtle">
+						<span>Next.js · PostgreSQL · Panel de contenidos</span>
+						<span class="inline-flex items-center gap-2 text-marro-red">
+							<span class="h-1.5 w-1.5 rounded-full bg-marro-red animate-pulse"></span>
+							Lanzamiento próximo
+						</span>
+					</div>
+				</div>
+				<!-- Capturas superpuestas -->
+				<div class="reveal order-1 lg:order-2 relative pb-10 sm:pb-16 sm:pr-10">
+					<img
+						src="/static/img/portfolio/boris-landing.webp"
+						alt="Portada del sitio de BorisaoBlois: «Explora la inmensidad de mis universos»"
+						width="1424"
+						height="900"
+						loading="lazy"
+						class="w-full rounded-xl border border-fg/10 shadow-2xl"
+					/>
+					<img
+						src="/static/img/portfolio/boris-wiki.webp"
+						alt="Ficha de la wiki: The Bloop Ojo Solo, con medidas, nivel de amenaza y menú de universos"
+						width="1424"
+						height="900"
+						loading="lazy"
+						class="hidden sm:block absolute -bottom-2 -right-2 w-[58%] rounded-xl border border-fg/15 shadow-2xl"
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+}

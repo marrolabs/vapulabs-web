@@ -1,22 +1,219 @@
 @import "tailwindcss";
-@config "../../tailwind.config.js";
+
+/* Variante `light:` para estilos exclusivos del tema claro */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Colores de marca (fijos en ambos temas) */
+@theme {
+    --color-marro-red: #dc2626;
+    --color-marro-ember: #ef4444;
+    --color-marro-blood: #450a0a;
+    --color-marro-steel: #a3a3a3;
+
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Archivo", "IBM Plex Sans", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Colores semánticos: cambian según el tema activo */
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-elevated: var(--elevated);
+    --color-fg: var(--fg);
+    --color-fg-soft: var(--fg-soft);
+    --color-fg-muted: var(--fg-muted);
+    --color-fg-subtle: var(--fg-subtle);
+}
+
+@layer base {
+    :root {
+        --bg: #0a0a0a;
+        --surface: #121212;
+        --elevated: #1a1a1a;
+        --fg: #ffffff;
+        --fg-soft: #d4d4d4;
+        --fg-muted: #a3a3a3;
+        --fg-subtle: #737373;
+        --glow: rgba(220, 38, 38, 0.35);
+        --aurora-opacity: 0.22;
+        color-scheme: dark;
+    }
+
+    :root[data-theme="light"] {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --elevated: #f4f4f5;
+        --fg: #0a0a0a;
+        --fg-soft: #262626;
+        --fg-muted: #525252;
+        --fg-subtle: #737373;
+        --glow: rgba(220, 38, 38, 0.15);
+        --aurora-opacity: 0.12;
+        color-scheme: light;
+    }
+
+    /* Titulares: Archivo expandida, sólida */
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        font-stretch: 125%;
+        letter-spacing: -0.02em;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-marro-red);
+        outline-offset: 3px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+}
 
 @layer components {
     .glow-text {
-        text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-    }
-    
-    .animate-gradient-x {
-        background-size: 200% 200%;
-        animation: gradient-x 3s ease infinite;
+        text-shadow: 0 0 12px var(--glow);
     }
 
-    @keyframes gradient-x {
-        0%, 100% {
-            background-position: 0% 50%;
+    .glow-red {
+        box-shadow: 0 0 20px var(--glow);
+    }
+
+    .glow-red-hover:hover {
+        box-shadow: 0 0 28px var(--glow);
+    }
+
+    /* Fondo animado: manchas de degradado rojo que se desplazan lentamente */
+    .bg-aurora {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .bg-aurora::before,
+    .bg-aurora::after,
+    .bg-aurora > span {
+        content: "";
+        position: absolute;
+        width: 70vmax;
+        height: 70vmax;
+        border-radius: 9999px;
+        opacity: var(--aurora-opacity);
+        will-change: transform;
+    }
+
+    .bg-aurora::before {
+        top: -30vmax;
+        left: -20vmax;
+        background: radial-gradient(circle, #dc2626 0%, transparent 60%);
+        animation: aurora-a 24s ease-in-out infinite alternate;
+    }
+
+    .bg-aurora::after {
+        bottom: -35vmax;
+        right: -25vmax;
+        background: radial-gradient(circle, #991b1b 0%, transparent 60%);
+        animation: aurora-b 30s ease-in-out infinite alternate;
+    }
+
+    .bg-aurora > span {
+        top: 30%;
+        left: 40%;
+        width: 50vmax;
+        height: 50vmax;
+        background: radial-gradient(circle, #ef4444 0%, transparent 60%);
+        opacity: calc(var(--aurora-opacity) * 0.6);
+        animation: aurora-c 36s ease-in-out infinite alternate;
+    }
+
+    @keyframes aurora-a {
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(25vw, 15vh) scale(1.15); }
+        100% { transform: translate(10vw, 40vh) scale(0.95); }
+    }
+
+    @keyframes aurora-b {
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-30vw, -20vh) scale(1.1); }
+        100% { transform: translate(-10vw, -45vh) scale(1); }
+    }
+
+    @keyframes aurora-c {
+        0% { transform: translate(0, 0) scale(0.9); }
+        50% { transform: translate(-35vw, 20vh) scale(1.2); }
+        100% { transform: translate(15vw, -25vh) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bg-aurora::before,
+        .bg-aurora::after,
+        .bg-aurora > span {
+            animation: none;
         }
-        50% {
-            background-position: 100% 50%;
+    }
+
+    /* Aparición al hacer scroll (solo con JS activo) */
+    .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Consola del hero */
+    .js .console-line {
+        opacity: 0;
+        transform: translateX(-4px);
+        transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+    }
+
+    .js .console-line.on {
+        opacity: 1;
+        transform: none;
+    }
+
+    .console-caret {
+        display: inline-block;
+        width: 0.55em;
+        height: 1.1em;
+        vertical-align: -0.2em;
+        background: var(--color-marro-red);
+        animation: caret 1s steps(1) infinite;
+    }
+
+    @keyframes caret {
+        50% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .js .reveal,
+        .js .console-line {
+            opacity: 1;
+            transform: none;
+            transition: none;
         }
+        .console-caret { animation: none; }
+    }
+
+    .animate-fade-in {
+        animation: fade-in 0.5s ease-out both;
+    }
+
+    .animate-fade-in-up {
+        animation: fade-in-up 0.6s ease-out both;
+    }
+
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 }

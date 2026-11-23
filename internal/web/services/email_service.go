@@ -33,7 +33,7 @@ func (s *EmailService) SendContactForm(name, email, message string) error {
 	`, name, email, message)
 
 	params := &resend.SendEmailRequest{
-		From:    "NaphSoft <notificaciones@naphsoft.dev>",
+		From:    "Marro Labs <notificaciones@naphsoft.dev>",
 		To:      []string{s.config.ContactEmail},
 		Subject: fmt.Sprintf("Nuevo Mensaje de Contacto de %s", name),
 		Html:    htmlContent,
