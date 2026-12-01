@@ -26,10 +26,6 @@ func LoadConfigOnce() *Config {
 		flag.StringVar(&instance.ResendAPIKey, "resend-api-key", os.Getenv("RESEND_API_KEY"), "Resend API Key")
 		flag.StringVar(&instance.ContactEmail, "contact-email", os.Getenv("CONTACT_EMAIL"), "Contact Email recipient")
 		flag.Parse()
-
-		if instance.ContactEmail == "" {
-			instance.ContactEmail = "nelsonmarro@gmail.com" // Fallback
-		}
 	})
 	return instance
 }
