@@ -1,0 +1,36 @@
+package faq
+
+import "github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+
+type item struct {
+	Q string
+	A string
+}
+
+var items = []item{
+	{Q: "¿Cuánto cuesta un proyecto a medida?", A: "Depende del alcance. Después del diagnóstico recibes una propuesta por escrito con el costo detallado por etapas, para que decidas con toda la información."},
+	{Q: "¿Cuánto tiempo toma?", A: "Un sistema pequeño puede estar listo en pocas semanas; uno más grande, en algunos meses. La propuesta incluye un cronograma y entregamos por etapas para que veas avances desde el inicio."},
+	{Q: "¿Qué pasa después de la entrega?", A: "Capacitamos a tu equipo y seguimos disponibles para ajustes y soporte. Si lo necesitas, acordamos un plan de mantenimiento mensual."},
+	{Q: "¿Mis datos están seguros?", A: "Priorizamos soluciones donde la información queda bajo tu control. En Verith, por ejemplo, la base de datos vive en tu propio equipo."},
+	{Q: "¿Qué pasa con mis datos si uso IA?", A: "Definimos contigo qué información puede ver cada agente, usamos proveedores que no entrenan modelos con tus datos y, cuando hace falta, mantenemos los datos sensibles en tus propios servidores. Las decisiones importantes siempre pueden pasar por una aprobación humana."},
+	{Q: "¿Puedo probar Verith antes de comprarlo?", A: "Sí. Puedes descargarlo y usarlo gratis durante 15 días, con todas sus funciones."},
+}
+
+templ FAQ() {
+	<section id="faq" class="py-24 md:py-32 relative border-t border-fg/5">
+		<div class="container mx-auto px-6 grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-20">
+			@brand.SectionHeader("Preguntas frecuentes", "Lo que suelen preguntarnos.", "")
+			<div class="reveal divide-y divide-fg/10 border-y border-fg/10">
+				for _, it := range items {
+					<details class="group py-2">
+						<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left font-semibold text-fg hover:text-marro-red transition-colors">
+							{ it.Q }
+							<span class="shrink-0 h-7 w-7 rounded-full border border-fg/15 grid place-items-center text-marro-red transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+						</summary>
+						<p class="pb-5 pr-12 text-fg-muted leading-relaxed">{ it.A }</p>
+					</details>
+				}
+			</div>
+		</div>
+	</section>
+}

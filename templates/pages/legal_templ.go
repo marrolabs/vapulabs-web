@@ -51,20 +51,20 @@ func LegalPage(title string, content templ.Component) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, " <div class=\"relative pt-20 pb-20 min-h-screen\"><div class=\"container mx-auto px-6 max-w-4xl\"><h1 class=\"text-4xl font-bold text-white mb-12 border-b border-white/5 pb-6\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, " <div class=\"relative pt-20 pb-20 min-h-screen\"><div class=\"container mx-auto px-6 max-w-4xl\"><h1 class=\"text-4xl font-bold text-fg mb-12 border-b border-fg/5 pb-6\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(title)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/pages/legal.templ`, Line: 14, Col: 100}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/pages/legal.templ`, Line: 14, Col: 82}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</h1><div class=\"prose prose-invert prose-emerald max-w-none text-gray-400 leading-relaxed space-y-6\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</h1><div class=\"text-fg-muted leading-relaxed space-y-6\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -82,7 +82,7 @@ func LegalPage(title string, content templ.Component) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = templates.MainLayout(title+" | Vapulabs").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = templates.MainLayout(title+" | Marro Labs").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -111,7 +111,7 @@ func PrivacyContent() templ.Component {
 			templ_7745c5c3_Var4 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<section><h2 class=\"text-white text-2xl font-bold mb-4\">1. Compromiso de Privacidad Local</h2><p>Verith ha sido diseñada bajo el principio de \"Privacidad por Diseño\". A diferencia de los sistemas contables en la nube, Verith almacena toda tu información financiera localmente en tu dispositivo.</p></section><section><h2 class=\"text-white text-2xl font-bold mb-4\">2. Datos Recolectados</h2><p>Solo recolectamos la información estrictamente necesaria para la gestión de tu licencia a través de nuestro procesador de pagos Lemon Squeezy (Nombre, Correo electrónico y datos de facturación).</p></section><section><h2 class=\"text-white text-2xl font-bold mb-4\">3. Seguridad</h2><p>Tú eres el único guardián de tus datos contables. Recomendamos realizar copias de seguridad periódicas de tu base de datos local.</p></section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<section><h2 class=\"text-fg text-2xl font-bold mb-4\">1. Compromiso de Privacidad Local</h2><p>Verith ha sido diseñada bajo el principio de \"Privacidad por Diseño\". A diferencia de los sistemas contables en la nube, Verith almacena toda tu información financiera localmente en tu dispositivo.</p></section><section><h2 class=\"text-fg text-2xl font-bold mb-4\">2. Datos Recolectados</h2><p>Solo recolectamos la información estrictamente necesaria para la gestión de tu licencia a través de nuestro procesador de pagos Lemon Squeezy (Nombre, Correo electrónico y datos de facturación).</p></section><section><h2 class=\"text-fg text-2xl font-bold mb-4\">3. Seguridad</h2><p>Tú eres el único guardián de tus datos contables. Recomendamos realizar copias de seguridad periódicas de tu base de datos local.</p></section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -140,7 +140,7 @@ func TermsContent() templ.Component {
 			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<section><h2 class=\"text-white text-2xl font-bold mb-4\">1. Identificación</h2><p>En cumplimiento con el deber de información, se hace constar que el sitio web naphsoft.dev y el software Verith son propiedad de NaphSoft.</p></section><section><h2 class=\"text-white text-2xl font-bold mb-4\">2. Propiedad Intelectual</h2><p>Todo el código, diseño y algoritmos de Verith son propiedad exclusiva de NaphSoft. La compra de una licencia otorga un derecho de uso según el plan adquirido.</p></section><section><h2 class=\"text-white text-2xl font-bold mb-4\">3. Responsabilidad</h2><p>NaphSoft no se hace responsable del uso indebido del software o de la pérdida de datos por fallos en el hardware del usuario.</p></section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<section><h2 class=\"text-fg text-2xl font-bold mb-4\">1. Identificación</h2><p>En cumplimiento con el deber de información, se hace constar que el sitio web y el software Verith son propiedad de Marro Labs.</p></section><section><h2 class=\"text-fg text-2xl font-bold mb-4\">2. Propiedad Intelectual</h2><p>Todo el código, diseño y algoritmos de Verith son propiedad exclusiva de Marro Labs. La compra de una licencia otorga un derecho de uso según el plan adquirido.</p></section><section><h2 class=\"text-fg text-2xl font-bold mb-4\">3. Responsabilidad</h2><p>Marro Labs no se hace responsable del uso indebido del software o de la pérdida de datos por fallos en el hardware del usuario.</p></section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

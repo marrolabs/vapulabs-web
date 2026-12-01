@@ -70,7 +70,7 @@ func ProductDetail(title, subtitle, price string, features []string, images []st
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = templates.MainLayout(title+" | NaphSoft").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = templates.MainLayout(title+" | Marro Labs").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

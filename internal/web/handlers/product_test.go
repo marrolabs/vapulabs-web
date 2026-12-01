@@ -18,10 +18,10 @@ func TestProductHandler_ServeHTTP(t *testing.T) {
 		expectedPrice  string
 	}{
 		{
-			name:           "Accountable Holo Product",
-			productID:      "holo",
-			expectedTitle:  "Accountable Holo",
-			expectedPrice:  "$39.99",
+			name:           "Verith",
+			productID:      "verith",
+			expectedTitle:  "Verith",
+			expectedPrice:  "",
 		},
 		{
 			name:           "Unknown Product",

@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!carouselContainer) return;
 
     const slides = carouselContainer.querySelectorAll('[data-slide]');
-    const indicators = carouselContainer.querySelectorAll('[data-indicator]');
+    const indicators = carouselContainer.querySelectorAll('[data-carousel-dot]');
     const prevBtn = carouselContainer.querySelector('[data-prev]');
     const nextBtn = carouselContainer.querySelector('[data-next]');
     
@@ -38,11 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (indicators.length > 0) {
             indicators.forEach((indicator, i) => {
                 if (i === currentIndex) {
-                    indicator.classList.add('bg-vapula-neon', 'w-8');
-                    indicator.classList.remove('bg-gray-600', 'w-2', 'hover:bg-gray-400');
+                    indicator.classList.add('bg-marro-red', 'w-8');
+                    indicator.classList.remove('bg-fg/30', 'w-2', 'hover:bg-fg/60');
                 } else {
-                    indicator.classList.remove('bg-vapula-neon', 'w-8');
-                    indicator.classList.add('bg-gray-600', 'w-2', 'hover:bg-gray-400');
+                    indicator.classList.remove('bg-marro-red', 'w-8');
+                    indicator.classList.add('bg-fg/30', 'w-2', 'hover:bg-fg/60');
                 }
             });
         }

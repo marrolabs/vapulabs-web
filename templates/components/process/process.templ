@@ -1,0 +1,35 @@
+package process
+
+import (
+	"fmt"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+)
+
+type step struct {
+	Title string
+	Text  string
+}
+
+var steps = []step{
+	{Title: "Diagnóstico", Text: "Conversamos sobre tu negocio y definimos qué problema conviene resolver primero."},
+	{Title: "Propuesta", Text: "Recibes por escrito el alcance, los tiempos y el costo antes de empezar."},
+	{Title: "Construcción", Text: "Entregamos por etapas, con avances que puedes probar desde el inicio."},
+	{Title: "Acompañamiento", Text: "Capacitamos a tu equipo y seguimos ajustando después de la entrega."},
+}
+
+templ Process() {
+	<section id="proceso" class="py-24 md:py-32 relative border-t border-fg/5 bg-surface/40">
+		<div class="container mx-auto px-6">
+			@brand.SectionHeader("Cómo trabajamos", "Sabes qué pasa en cada etapa.", "Sin sorpresas: antes de escribir una línea de código ya conoces el alcance, el plazo y el costo.")
+			<ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-fg/10 rounded-2xl overflow-hidden border border-fg/10">
+				for i, s := range steps {
+					<li class="reveal bg-bg p-8 flex flex-col">
+						<span class="font-mono text-sm text-marro-red mb-8">{ fmt.Sprintf("%02d", i+1) }</span>
+						<h3 class="text-xl font-semibold text-fg mb-3">{ s.Title }</h3>
+						<p class="text-fg-muted leading-relaxed">{ s.Text }</p>
+					</li>
+				}
+			</ol>
+		</div>
+	</section>
+}

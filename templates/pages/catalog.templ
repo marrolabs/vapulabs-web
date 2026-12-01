@@ -1,0 +1,70 @@
+package pages
+
+import (
+	"github.com/nelsonmarro/vapulabs-web/internal/catalog"
+	"github.com/nelsonmarro/vapulabs-web/templates"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/header"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/portfolio"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/products"
+)
+
+templ ProductsPage() {
+	@templates.MainLayout("Productos | Marro Labs") {
+		@header.Header()
+		<main>
+			@brand.PageIntro("Productos", "Software propio, listo para usar.", "Productos que diseñamos, mantenemos y mejoramos de forma continua, con el mismo estándar que aplicamos en los proyectos de nuestros clientes.")
+			<div class="container mx-auto px-6 pb-8 space-y-28">
+				for _, p := range catalog.Products {
+					<article id={ p.Slug }>
+						<h2 class="text-2xl md:text-3xl font-semibold text-fg mb-10 max-w-3xl reveal">{ p.Headline }</h2>
+						@products.ProductShowcase(p)
+					</article>
+				}
+			</div>
+			@ctaBand("¿Necesitas algo que no está en el catálogo?", "Construimos software a medida y soluciones con IA para tu caso.")
+		</main>
+		@footer.Footer()
+		@contact.WhatsAppFloat()
+	}
+}
+
+templ ProjectsPage() {
+	@templates.MainLayout("Proyectos | Marro Labs") {
+		@header.Header()
+		<main>
+			@brand.PageIntro("Proyectos", "Lo que hemos construido para nuestros clientes.", "Plataformas, sistemas y productos entregados. Cada uno empezó con una conversación sobre el problema a resolver.")
+			<div class="container mx-auto px-6 pb-8 divide-y divide-fg/10">
+				for i, p := range catalog.Projects {
+					<article id={ p.Slug } class="py-16 first:pt-4">
+						<p class="font-mono text-xs uppercase tracking-[0.2em] text-marro-red mb-4 reveal">{ p.Client }</p>
+						<h2 class="text-2xl md:text-4xl font-semibold text-fg mb-12 max-w-3xl reveal">{ p.Title }</h2>
+						@portfolio.ProjectCase(p, i%2 == 1)
+					</article>
+				}
+			</div>
+			@ctaBand("¿Tu proyecto podría ser el siguiente?", "Cuéntanos qué necesitas y te respondemos con los siguientes pasos.")
+		</main>
+		@footer.Footer()
+		@contact.WhatsAppFloat()
+	}
+}
+
+templ ctaBand(title, text string) {
+	<section class="py-20 md:py-28">
+		<div class="container mx-auto px-6">
+			<div class="reveal rounded-3xl border border-fg/10 bg-surface/70 backdrop-blur-sm p-10 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
+				<div>
+					<h2 class="text-2xl md:text-4xl font-semibold text-fg">{ title }</h2>
+					<p class="mt-3 text-fg-muted text-lg">{ text }</p>
+				</div>
+				<a href="/#contacto" class="shrink-0 inline-flex items-center justify-center gap-2 px-8 py-4 bg-marro-red text-white font-semibold rounded-xl hover:bg-marro-ember transition-colors glow-red">
+					Cotizar un proyecto
+					<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"></path></svg>
+				</a>
+			</div>
+		</div>
+	</section>
+}
