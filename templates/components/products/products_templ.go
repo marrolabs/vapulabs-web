@@ -167,7 +167,7 @@ func ProductShowcase(p catalog.Product) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		for _, f := range p.Features {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<li class=\"flex gap-4\"><span class=\"mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold\">✓</span><div><p class=\"font-semibold text-fg\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<li class=\"flex gap-4\"><span class=\"mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-brasa grid place-items-center text-sm font-bold\">✓</span><div><p class=\"font-semibold text-fg\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -203,14 +203,14 @@ func ProductShowcase(p catalog.Product) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if p.TrialDays > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<p class=\"font-mono text-xs uppercase tracking-widest text-marro-red mb-1\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<p class=\"font-mono text-xs uppercase tracking-widest text-brasa mb-1\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var11 string
 			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%d días gratis", p.TrialDays))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/products.templ`, Line: 50, Col: 126}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `templates/components/products/products.templ`, Line: 50, Col: 122}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 			if templ_7745c5c3_Err != nil {
@@ -265,7 +265,7 @@ func ProductShowcase(p catalog.Product) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\" class=\"px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-marro-red transition-colors\">Probar gratis</a> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\" class=\"px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-brasa transition-colors\">Probar gratis</a> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

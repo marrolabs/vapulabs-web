@@ -36,7 +36,7 @@ templ ProductShowcase(p catalog.Product) {
 			<ul class="space-y-5">
 				for _, f := range p.Features {
 					<li class="flex gap-4">
-						<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-marro-red grid place-items-center text-sm font-bold">✓</span>
+						<span class="mt-1 h-6 w-6 shrink-0 rounded-md bg-marro-red/10 text-brasa grid place-items-center text-sm font-bold">✓</span>
 						<div>
 							<p class="font-semibold text-fg">{ f.Title }</p>
 							<p class="text-sm text-fg-muted">{ f.Text }</p>
@@ -47,13 +47,13 @@ templ ProductShowcase(p catalog.Product) {
 			<div class="mt-9 pt-7 border-t border-fg/10 flex flex-wrap items-end justify-between gap-6">
 				<div>
 					if p.TrialDays > 0 {
-						<p class="font-mono text-xs uppercase tracking-widest text-marro-red mb-1">{ fmt.Sprintf("%d días gratis", p.TrialDays) }</p>
+						<p class="font-mono text-xs uppercase tracking-widest text-brasa mb-1">{ fmt.Sprintf("%d días gratis", p.TrialDays) }</p>
 					}
 					<p class="text-fg"><span class="font-display text-3xl font-semibold">{ p.PriceFrom }</span> <span class="text-fg-muted text-sm">{ p.PricePeriod }</span></p>
 				</div>
 				<div class="flex gap-3">
 					if p.TrialURL != "" {
-						<a href={ templ.SafeURL(p.TrialURL) } class="px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-marro-red transition-colors">Probar gratis</a>
+						<a href={ templ.SafeURL(p.TrialURL) } class="px-5 py-3 rounded-xl border border-fg/20 text-fg text-sm font-semibold hover:border-marro-red hover:text-brasa transition-colors">Probar gratis</a>
 					}
 					<a href={ templ.SafeURL(p.DetailURL) } class="px-5 py-3 rounded-xl bg-marro-red text-white text-sm font-semibold hover:bg-marro-ember transition-colors">{ "Ver " + p.Name }</a>
 				</div>
