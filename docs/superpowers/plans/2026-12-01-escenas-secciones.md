@@ -508,6 +508,8 @@ Append to the end of `assets/css/input.css`, outside any `@layer`:
 
 @media (prefers-reduced-motion: reduce) {
     .scenes [data-scene] *,
+    .scenes [data-scene] *::before,
+    .scenes [data-scene] *::after,
     .scenes [data-days] * {
         transition: none !important;
         animation: none !important;
