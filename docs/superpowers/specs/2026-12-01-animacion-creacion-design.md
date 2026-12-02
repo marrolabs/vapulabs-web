@@ -44,4 +44,7 @@ del DOM; las que sobran dibujan el contorno.
 
 ## Orden
 
-1. Hero, color y tipografía: validar con Nelson. 2. Plan y resto de secciones. Nada se publica sin su visto bueno.
+1. Hero, color y tipografía: aprobado por Nelson el 2026-12-01.
+2. Secciones: plan en `docs/superpowers/plans/2026-12-01-escenas-secciones.md`. Cada escena se reproduce una vez al
+   entrar en vista (Proceso sigue el scroll), solo con `transform` y `opacity`, y sin JS todo queda en su estado final.
+3. Nada se publica sin el visto bueno de Nelson.
