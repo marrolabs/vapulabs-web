@@ -1,18 +1,5 @@
 package hero
 
-type line struct {
-	Qty  string
-	Item string
-	Sum  string
-}
-
-// Factura de ejemplo: datos ficticios que suman correctamente.
-var lines = []line{
-	{Qty: "4", Item: "Silla de oficina", Sum: "$250,00"},
-	{Qty: "1", Item: "Escritorio", Sum: "$120,00"},
-	{Qty: "2", Item: "Lámpara de mesa", Sum: "$42,50"},
-}
-
 templ Hero() {
 	<section id="creation" class="creation relative overflow-hidden">
 		<canvas class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
@@ -35,50 +22,43 @@ templ Hero() {
 					</a>
 				</div>
 			</div>
-			<div class="creation-stage relative mx-auto w-full max-w-[30rem]">
-				<article data-card class="invoice relative rounded-2xl px-6 py-6 sm:px-8 sm:py-7" aria-label="Ejemplo de factura electrónica emitida con Verith">
-					<header class="flex items-start justify-between gap-4">
-						<div>
-							<p class="font-display text-2xl font-semibold text-fg leading-tight">Factura electrónica</p>
-							<p class="font-mono text-sm text-fg-muted mt-1">001-001-000000123</p>
+			<div class="creation-stage relative mx-auto w-full max-w-[34rem]">
+				<div data-forms class="creation-forms">
+					for i, f := range forms {
+						<div
+							id={ "forma-" + f.ID }
+							data-form={ f.ID }
+							role="tabpanel"
+							aria-label={ f.Alt }
+							class={ "creation-form", templ.KV("is-shown", i == 0) }
+						>
+							@f.Body
 						</div>
-						<p class="font-mono text-xs text-fg-subtle">Ejemplo</p>
-					</header>
-					<dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-sm">
-						<dt class="text-fg-subtle">Cliente</dt>
-						<dd class="text-fg-soft text-right">Comercial de ejemplo</dd>
-						<dt class="text-fg-subtle">RUC</dt>
-						<dd class="text-fg-soft font-mono text-right">1790012345001</dd>
-					</dl>
-					<ul class="mt-5 border-y border-fg/10 divide-y divide-fg/10 text-sm">
-						for _, l := range lines {
-							<li class="flex gap-4 py-2.5">
-								<span class="font-mono text-fg-subtle">{ l.Qty }</span>
-								<span class="flex-1 text-fg-soft">{ l.Item }</span>
-								<span class="font-mono text-fg">{ l.Sum }</span>
-							</li>
+					}
+				</div>
+				<div class="creation-controls mt-5">
+					<div class="flex items-center justify-between gap-4 min-h-11">
+						<p id="crear" class="text-sm text-fg-muted">¿Qué quieres crear?</p>
+						<button type="button" data-replay class="creation-replay min-h-11 min-w-28 text-right px-2 -mr-2 text-sm text-fg-muted hover:text-brasa transition-colors cursor-pointer">Ver de nuevo</button>
+					</div>
+					<div role="tablist" aria-labelledby="crear" class="grid grid-cols-2 sm:grid-cols-4">
+						for i, f := range forms {
+							<button
+								type="button"
+								role="tab"
+								id={ "tab-" + f.ID }
+								aria-controls={ "forma-" + f.ID }
+								if i == 0 {
+									aria-selected="true"
+								} else {
+									aria-selected="false"
+									tabindex="-1"
+								}
+								class="creation-tab"
+							>{ f.Label }</button>
 						}
-					</ul>
-					<dl class="mt-4 grid grid-cols-[1fr_auto] gap-y-1 text-sm">
-						<dt class="text-fg-subtle">Subtotal</dt>
-						<dd class="font-mono text-fg-soft text-right">$412,50</dd>
-						<dt class="text-fg-subtle">IVA 15%</dt>
-						<dd class="font-mono text-fg-soft text-right">$61,88</dd>
-						<dt class="font-display text-xl font-semibold text-fg pt-1">Total</dt>
-						<dd class="font-mono text-xl text-fg text-right pt-1">$474,38</dd>
-					</dl>
-					<p class="mt-5 font-mono text-[11px] leading-5 text-fg-subtle break-all">
-						0112202601179001234500110010010000001231234567813
-					</p>
-					<p data-still class="invoice-seal mt-5 inline-flex items-center gap-2 rounded-lg bg-marro-red px-3.5 py-2 text-sm font-semibold text-white">
-						<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-						Autorizada por el SRI
-					</p>
-				</article>
-				<button type="button" data-replay class="creation-replay mt-4 mx-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-fg-muted hover:text-brasa transition-colors cursor-pointer">
-					<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M4.6 9A8 8 0 1 1 4 13"></path></svg>
-					Ver de nuevo
-				</button>
+					</div>
+				</div>
 			</div>
 		</div>
 		<div class="creation-horizon relative" aria-hidden="true"></div>

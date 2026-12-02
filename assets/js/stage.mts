@@ -1,7 +1,7 @@
 // Escenario WebGL: la luz en un triángulo y todas las motas en un solo dibujo.
 // Posiciones y tamaños en píxeles CSS.
 
-export const STATIC = 9; // u, v, ancho, alto, tamaño, r, g, b, tipo
+export const STATIC = 13; // u, v de partida; u, v de llegada; tamaños; r, g, b de partida y de llegada; tipo
 export const LIVE = 7; // x, y, escala, giro, alfa, calor, nacido
 
 const LIGHT_VS = `#version 300 es
@@ -24,30 +24,30 @@ void main(){
   o = c + vec4(hot * s, s * (1. - dark));
 }`;
 
+// Cada mota pasa de un carácter a otro en la GPU: dos celdas del atlas y una mezcla.
 const MOTE_VS = `#version 300 es
-layout(location=0) in vec4 uvBox; layout(location=1) in vec4 look; layout(location=2) in float kind;
+layout(location=0) in vec4 cells; layout(location=1) in vec2 sizes; layout(location=2) in vec3 from; layout(location=5) in vec4 into;
 layout(location=3) in vec4 pos; layout(location=4) in vec3 mood;
-uniform vec2 size; out vec2 uv; out vec3 finalColor; out vec3 m; flat out float speck;
+uniform vec2 size; uniform float cell; out vec4 uv; out vec3 tint; out vec3 m; flat out float speck;
 void main(){
   vec2 q = vec2(gl_VertexID & 1, gl_VertexID >> 1);
-  vec2 c = (q - .5) * look.x * pos.z; float s = sin(pos.w), k = cos(pos.w);
+  vec2 c = (q - .5) * mix(sizes.x, sizes.y, mood.z) * pos.z; float s = sin(pos.w), k = cos(pos.w);
   vec2 at = pos.xy + vec2(c.x * k - c.y * s, c.x * s + c.y * k);
   gl_Position = vec4(at / size * 2. - 1., 0., 1.); gl_Position.y = -gl_Position.y;
-  uv = uvBox.xy + q * uvBox.zw; finalColor = look.yzw; m = mood; speck = kind;
+  uv = cells + (q * cell).xyxy; tint = mix(from, into.rgb, mood.z); m = mood; speck = into.a;
 }`;
 
 const MOTE_FS = `#version 300 es
-precision mediump float; in vec2 uv; in vec3 finalColor; in vec3 m; flat in float speck; out vec4 o;
-uniform sampler2D atlas; uniform vec3 cold, hot, lit; uniform float dark;
+precision mediump float; in vec4 uv; in vec3 tint; in vec3 m; flat in float speck; out vec4 o;
+uniform sampler2D atlas; uniform vec3 hot, lit; uniform float dark;
 void main(){
-  float a = texture(atlas, uv).a * m.x;
+  float a = mix(texture(atlas, uv.xy).a, texture(atlas, uv.zw).a, m.z) * m.x;
   if (speck > .5) { o = vec4(lit * a, a * (1. - dark)); return; }
-  vec3 c = mix(mix(cold, finalColor, m.z), hot, m.y * mix(1., .6, m.z));
-  o = vec4(c * a, a);
+  o = vec4(mix(tint, hot, m.y * mix(1., .6, m.z)) * a, a);
 }`;
 
 export type Light = { x: number; y: number; glow: number; reach: number; core: number; flare: number; flareW: number; ring: number; ringR: number };
-export type Palette = { red: number[]; halo: number[]; hot: number[]; cold: number[]; lit: number[]; dark: boolean };
+export type Palette = { red: number[]; halo: number[]; hot: number[]; lit: number[]; dark: boolean };
 
 export function createStage(canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: 'low-power' });
@@ -88,14 +88,14 @@ export function createStage(canvas: HTMLCanvasElement) {
             gl.vertexAttribDivisor(loc, 1);
         }
     };
-    attr(fixed, STATIC, [[0, 4, 0], [1, 4, 4], [2, 1, 8]]);
+    attr(fixed, STATIC, [[0, 4, 0], [1, 2, 4], [2, 3, 6], [5, 4, 9]]);
     attr(live, LIVE, [[3, 4, 0], [4, 3, 4]]);
 
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    let W = 1, H = 1, count = 0, pal: Palette;
+    let W = 1, H = 1, count = 0, size = 0, pal: Palette;
 
     return {
         resize(w: number, h: number, ratio: number) {
@@ -104,9 +104,10 @@ export function createStage(canvas: HTMLCanvasElement) {
             canvas.height = Math.max(1, Math.round(h * ratio));
             gl.viewport(0, 0, canvas.width, canvas.height);
         },
-        load(atlas: HTMLCanvasElement, data: Float32Array, palette: Palette) {
+        load(atlas: HTMLCanvasElement, cell: number, n: number, palette: Palette) {
             pal = palette;
-            count = data.length / STATIC;
+            count = n;
+            size = cell;
             gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
             gl.generateMipmap(gl.TEXTURE_2D);
@@ -114,11 +115,17 @@ export function createStage(canvas: HTMLCanvasElement) {
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
             gl.bindBuffer(gl.ARRAY_BUFFER, fixed);
-            gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+            gl.bufferData(gl.ARRAY_BUFFER, count * STATIC * 4, gl.DYNAMIC_DRAW);
             gl.bindBuffer(gl.ARRAY_BUFFER, live);
             gl.bufferData(gl.ARRAY_BUFFER, count * LIVE * 4, gl.DYNAMIC_DRAW);
         },
-        draw(l: Light, state: Float32Array, first: number) {
+        /** Qué carácter es cada mota y en cuál se convierte. Se sube una vez por vuelo. */
+        looks(data: Float32Array) {
+            // Búfer nuevo en cada subida: no se espera a que la GPU suelte el anterior.
+            gl.bindBuffer(gl.ARRAY_BUFFER, fixed);
+            gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+        },
+        draw(l: Light, state: Float32Array) {
             gl.clearColor(0, 0, 0, 0);
             gl.clear(gl.COLOR_BUFFER_BIT);
             const dark = pal.dark ? 1 : 0;
@@ -136,14 +143,13 @@ export function createStage(canvas: HTMLCanvasElement) {
                 gl.drawArrays(gl.TRIANGLES, 0, 3);
             }
 
-            // `first` salta las letras cuando ya las sustituyó el texto real.
-            if (first < count) {
+            if (count) {
                 gl.useProgram(moteP);
                 gl.bindVertexArray(vao);
                 gl.bindBuffer(gl.ARRAY_BUFFER, live);
-                gl.bufferSubData(gl.ARRAY_BUFFER, 0, state);
+                gl.bufferData(gl.ARRAY_BUFFER, state, gl.STREAM_DRAW);
                 gl.uniform2f(M.size, W, H);
-                gl.uniform3fv(M.cold, pal.cold);
+                gl.uniform1f(M.cell, size);
                 gl.uniform3fv(M.hot, pal.hot);
                 gl.uniform3fv(M.lit, pal.lit);
                 gl.uniform1f(M.dark, dark);
