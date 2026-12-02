@@ -1067,14 +1067,14 @@ On the same WhatsApp link in that fragment, add `rel="noopener"` next to `target
 }
 
 @keyframes touch-a {
-    0% { opacity: 0; transform: translateX(-4.5rem); }
+    0% { opacity: 0; transform: translateX(-6rem); }
     25% { opacity: 1; }
     88% { opacity: 1; transform: none; }
     100% { opacity: 0; transform: scale(2.6); }
 }
 
 @keyframes touch-b {
-    0% { opacity: 0; transform: translateX(4.5rem); }
+    0% { opacity: 0; transform: translateX(6rem); }
     25% { opacity: 1; }
     88% { opacity: 1; transform: none; }
     100% { opacity: 0; transform: scale(2.6); }
