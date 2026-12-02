@@ -492,3 +492,49 @@
 [data-card]:nth-child(2) { --k: 1; }
 [data-card]:nth-child(3) { --k: 2; }
 [data-card]:nth-child(4) { --k: 3; }
+
+/* IA: un aliento recorre los patrones y los enciende en orden. */
+.pulse-cell {
+    position: relative;
+    isolation: isolate;
+}
+
+.pulse-cell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(120% 100% at 0% 0%, rgba(var(--red-rgb), 0.22), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* En claro un rojo diluido se lee rosado: el aliento es apenas un tinte. */
+[data-theme='light'] .pulse-cell::before {
+    background: radial-gradient(90% 80% at 0% 0%, rgba(var(--red-rgb), 0.07), transparent 60%);
+}
+
+.pulse-cell:nth-child(2) { --i: 1; }
+.pulse-cell:nth-child(3) { --i: 2; }
+.pulse-cell:nth-child(4) { --i: 3; }
+.pulse-cell:nth-child(5) { --i: 4; }
+.pulse-cell:nth-child(6) { --i: 5; }
+
+.scenes [data-scene='pulse'] .pulse-name {
+    color: var(--fg-subtle);
+}
+
+.scenes [data-scene='pulse'].is-on .pulse-name {
+    color: var(--brasa);
+    transition: color 0.5s ease calc(0.3s + var(--i, 0) * 0.18s);
+}
+
+.scenes [data-scene='pulse'].is-on .pulse-cell::before {
+    animation: pulse-breath 1.5s ease-in-out calc(var(--i, 0) * 0.18s) backwards;
+}
+
+@keyframes pulse-breath {
+    0% { opacity: 0; }
+    35% { opacity: 1; }
+    100% { opacity: 0; }
+}
