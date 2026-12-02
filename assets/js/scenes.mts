@@ -21,7 +21,10 @@ const prepare: Record<string, (scene: HTMLElement) => void> = {
         const from = scene.querySelector<HTMLElement>('[data-emerge-from]');
         const to = scene.querySelector<HTMLElement>('[data-emerge]');
         if (!from || !to || to.offsetWidth === 0) return;
-        const { dx, dy, s } = flipFrom(box(from), box(to));
+        // Nace en el centro de la primera, al 60 %: se lee como un brote, no como dos capturas superpuestas.
+        const a = box(from);
+        const seed = { x: a.x + a.w * 0.2, y: a.y + a.h * 0.2, w: a.w * 0.6, h: a.h * 0.6 };
+        const { dx, dy, s } = flipFrom(seed, box(to));
         to.style.setProperty('--dx', `${dx}px`);
         to.style.setProperty('--dy', `${dy}px`);
         to.style.setProperty('--s', s.toFixed(4));

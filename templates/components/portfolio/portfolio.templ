@@ -43,12 +43,12 @@ templ ProjectCase(p catalog.Project, flip bool) {
 				}
 			</div>
 		</div>
-		<div class={ "reveal order-1 relative pb-10 sm:pb-16 sm:pr-10", templ.KV("lg:order-2", !flip), templ.KV("lg:order-1", flip) }>
+		<div data-scene="emerge" class={ "reveal order-1 relative pb-10 sm:pb-16 sm:pr-10", templ.KV("lg:order-2", !flip), templ.KV("lg:order-1", flip) }>
 			if len(p.Images) > 0 {
-				<img src={ p.Images[0].Src } alt={ p.Images[0].Alt } width="1424" height="900" loading="lazy" class="w-full rounded-xl border border-fg/10 shadow-2xl"/>
+				<img data-emerge-from src={ p.Images[0].Src } alt={ p.Images[0].Alt } width="1424" height="900" loading="lazy" class="w-full rounded-xl border border-fg/10 shadow-2xl"/>
 			}
 			if len(p.Images) > 1 {
-				<img src={ p.Images[1].Src } alt={ p.Images[1].Alt } width="1424" height="900" loading="lazy" class="hidden sm:block absolute -bottom-2 -right-2 w-[58%] rounded-xl border border-fg/15 shadow-2xl"/>
+				<img data-emerge src={ p.Images[1].Src } alt={ p.Images[1].Alt } width="1424" height="900" loading="lazy" class="hidden sm:block absolute -bottom-2 -right-2 w-[58%] rounded-xl border border-fg/15 shadow-2xl"/>
 			}
 		</div>
 	</div>

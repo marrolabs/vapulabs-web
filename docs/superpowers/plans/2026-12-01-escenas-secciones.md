@@ -255,7 +255,10 @@ const prepare: Record<string, (scene: HTMLElement) => void> = {
         const from = scene.querySelector<HTMLElement>('[data-emerge-from]');
         const to = scene.querySelector<HTMLElement>('[data-emerge]');
         if (!from || !to || to.offsetWidth === 0) return;
-        const { dx, dy, s } = flipFrom(box(from), box(to));
+        // Nace en el centro de la primera, al 60 %: se lee como un brote, no como dos capturas superpuestas.
+        const a = box(from);
+        const seed = { x: a.x + a.w * 0.2, y: a.y + a.h * 0.2, w: a.w * 0.6, h: a.h * 0.6 };
+        const { dx, dy, s } = flipFrom(seed, box(to));
         to.style.setProperty('--dx', `${dx}px`);
         to.style.setProperty('--dy', `${dy}px`);
         to.style.setProperty('--s', s.toFixed(4));
@@ -824,8 +827,8 @@ In `ProjectCase`:
     opacity: 1;
     transform: none;
     transition:
-        transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
-        opacity 0.45s ease-out 0.1s;
+        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+        opacity 0.35s ease-out 0.1s;
 }
 ```
 
@@ -852,7 +855,7 @@ async (page) => {
 }
 ```
 
-Expected: `waiting === true`, and `|dx|`, `|dy|` and `|dw|` are under 2 px before playback. At the end `tf === 'none'` and `live === 0`.
+Expected: `waiting === true`, and before playback the second capture measures 60 % of the first and is centered on it (`|dx - 0.2·w|` and `|dw + 0.4·w|` under 2 px). At the end `tf === 'none'` and `live === 0`.
 
 Repeat on `/proyectos` (alternating `flip`) and at 390 px, where there is no second image, no errors and the first image is visible. Take screenshots halfway and at the end.
 
