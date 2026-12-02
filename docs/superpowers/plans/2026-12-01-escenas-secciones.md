@@ -15,7 +15,7 @@
 - Momentos aprobados (tabla de la especificación): Verith «La luz revela: barrido de luz, del plano de líneas a la captura real»; Servicios «Separación: un bloque se divide en cuatro tarjetas»; IA «Aliento: un pulso enciende los patrones»; Proyectos «Lo creado: la segunda captura emerge de la primera»; Proceso «Los días de la obra: línea de luz ligada al scroll»; Filosofía y FAQ «Descanso: sin animación»; Contacto «El toque: dos puntos de luz que se unen al enviar con éxito».
 - Tono corporativo: sin figuras religiosas ni versículos, sin violencia, sin mazos ni golpes, sin historia personal. Nada de DentalWare. Las facturas solo aparecen en la sección de Verith.
 - Colores solo con los tokens existentes (`--brasa`, `--brasa-rgb`, `--red-rgb`, `--light-rgb`, `--halo-rgb`, `--surface`, `--fg-subtle`…); ningún hexadecimal nuevo. Texto con contraste mínimo 4,5:1 en claro y oscuro.
-- Solo se animan `transform` y `opacity`. Excepciones permitidas y pequeñas: el color de cinco etiquetas de IA y de cuatro números de Proceso, el radio de cuatro tarjetas de Servicios y el trazo del visto de Contacto.
+- Solo se animan `transform` y `opacity`. Excepciones permitidas y pequeñas: el color de cinco etiquetas de IA y de cuatro números de Proceso, y el trazo del visto de Contacto. Nada se mueve con `left`/`top` (cuenta como cambio de diseño).
 - Sin JS, o si `main.js` no carga, todo se ve en su estado final: los estados iniciales solo aplican bajo `html.scenes`, clase que añade el propio script.
 - Con `prefers-reduced-motion: reduce` todo aparece en su estado final, sin transiciones.
 - Cada escena se reproduce una sola vez. En reposo no hay animaciones vivas (`document.getAnimations().length === 0`) ni `requestAnimationFrame` pendientes.
@@ -591,13 +591,15 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 In `services.templ`:
 - Replace `<div class="grid md:grid-cols-2 gap-6">` with `<div data-scene="split" class="relative grid md:grid-cols-2 gap-6">`.
 - Replace the `<article …>` class with: `data-card class="group relative flex flex-col p-8 rounded-2xl bg-surface/70 border border-fg/10 hover:border-marro-red/50 transition-colors"`.
+- Wrap the card's content in `<div data-card-body class="flex flex-col flex-1">…</div>`. It fades as a single block: fading each child separately, or animating the radius, produced 19–29 slow frames with CPU ×4/×6.
 
 This removes `reveal` and `backdrop-blur-sm`. A blur over a solid background changes nothing visually, and it makes every frame that moves the card more expensive.
 
 - [ ] **Step 2: Add the CSS**
 
 ```css
-/* Servicios: un solo bloque que la luz separa en cuatro. */
+/* Servicios: un solo bloque que la luz separa en cuatro.
+   Solo transform y opacity: el radio no cambia y cada tarjeta funde su contenido de una vez. */
 [data-card]::after {
     content: '';
     position: absolute;
@@ -611,23 +613,20 @@ This removes `reveal` and `backdrop-blur-sm`. A blur over a solid background cha
 
 .scenes [data-scene='split'] [data-card] {
     transform: translate(var(--dx, 0px), var(--dy, 0px));
-    border-radius: 0.375rem;
 }
 
 .scenes [data-scene='split'] [data-card]::after {
     opacity: 1;
 }
 
-.scenes [data-scene='split'] [data-card] > * {
+.scenes [data-scene='split'] [data-card-body] {
     opacity: 0;
 }
 
 .scenes [data-scene='split'].is-on [data-card] {
     transform: none;
-    border-radius: 1rem;
     transition:
         transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
-        border-radius 0.9s ease 0.2s,
         border-color 0.2s;
 }
 
@@ -636,7 +635,7 @@ This removes `reveal` and `backdrop-blur-sm`. A blur over a solid background cha
     transition: opacity 0.9s ease 0.55s;
 }
 
-.scenes [data-scene='split'].is-on [data-card] > * {
+.scenes [data-scene='split'].is-on [data-card-body] {
     opacity: 1;
     transition: opacity 0.6s ease-out calc(0.55s + var(--k, 0) * 0.08s);
 }
@@ -925,18 +924,16 @@ In `process.templ`:
 .scenes [data-days] .is-lit .day-num {
     color: var(--brasa);
 }
-/* La punta de la luz: viaja con el borde y se apaga al llegar a cada extremo. */
+/* La punta de la luz: viaja con el borde (solo transform) y se apaga en cada extremo. */
 .scenes [data-days] > li::after {
     content: '';
     position: absolute;
-    top: -2px;
-    left: calc(var(--f, 0) * 100%);
-    width: 6px;
-    height: 6px;
-    margin-left: -3px;
-    border-radius: 9999px;
-    background: rgb(var(--light-rgb));
-    box-shadow: 0 0 10px 3px rgba(var(--halo-rgb), 0.6);
+    top: -4px;
+    left: -5px;
+    width: 100%;
+    height: 10px;
+    background: radial-gradient(circle at 5px 50%, rgb(var(--light-rgb)) 0 2.5px, rgba(var(--halo-rgb), 0.55) 3.5px, transparent 9px) no-repeat;
+    transform: translateX(calc(var(--f, 0) * 100%));
     opacity: min(1, calc(var(--f, 0) * (1 - var(--f, 0)) * 14));
     pointer-events: none;
 }
