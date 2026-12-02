@@ -78,12 +78,12 @@ func Services() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"grid md:grid-cols-2 gap-6\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div data-scene=\"split\" class=\"relative grid md:grid-cols-2 gap-6\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, s := range serviceList {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<article class=\"reveal group flex flex-col p-8 rounded-2xl bg-surface/70 backdrop-blur-sm border border-fg/10 hover:border-marro-red/50 transition-colors\"><div class=\"h-12 w-12 rounded-xl bg-marro-red/10 text-brasa grid place-items-center mb-7\"><svg class=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<article data-card class=\"group relative flex flex-col p-8 rounded-2xl bg-surface/70 border border-fg/10 hover:border-marro-red/50 transition-colors\"><div class=\"h-12 w-12 rounded-xl bg-marro-red/10 text-brasa grid place-items-center mb-7\"><svg class=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

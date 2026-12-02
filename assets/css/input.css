@@ -444,3 +444,51 @@
         animation: none !important;
     }
 }
+
+/* Servicios: un solo bloque que la luz separa en cuatro. */
+[data-card]::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid rgb(var(--brasa-rgb));
+    box-shadow: 0 0 22px rgba(var(--red-rgb), 0.35);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scenes [data-scene='split'] [data-card] {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+    border-radius: 0.375rem;
+}
+
+.scenes [data-scene='split'] [data-card]::after {
+    opacity: 1;
+}
+
+.scenes [data-scene='split'] [data-card] > * {
+    opacity: 0;
+}
+
+.scenes [data-scene='split'].is-on [data-card] {
+    transform: none;
+    border-radius: 1rem;
+    transition:
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+        border-radius 0.9s ease 0.2s,
+        border-color 0.2s;
+}
+
+.scenes [data-scene='split'].is-on [data-card]::after {
+    opacity: 0;
+    transition: opacity 0.9s ease 0.55s;
+}
+
+.scenes [data-scene='split'].is-on [data-card] > * {
+    opacity: 1;
+    transition: opacity 0.6s ease-out calc(0.55s + var(--k, 0) * 0.08s);
+}
+
+[data-card]:nth-child(2) { --k: 1; }
+[data-card]:nth-child(3) { --k: 2; }
+[data-card]:nth-child(4) { --k: 3; }
