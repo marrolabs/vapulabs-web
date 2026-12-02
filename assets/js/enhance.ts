@@ -1,6 +1,8 @@
 // Mejoras progresivas de la home: aparición al hacer scroll, enlace activo
 // del menú. Sin JS todo queda visible.
 
+import { setupScenes } from './scenes.mts';
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function setupReveal(): void {
@@ -65,4 +67,5 @@ document.addEventListener('DOMContentLoaded', () => {
     setupActivePage();
     setupReveal();
     setupActiveNav();
+    setupScenes();
 });

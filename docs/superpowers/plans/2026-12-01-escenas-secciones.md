@@ -496,7 +496,7 @@ Append to the end of `assets/css/input.css`, outside any `@layer`:
 .scenes [data-scene='sweep'].is-on .sweep-beam {
     transform: translateX(100%);
     transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
-    animation: sweep-beam 1.6s linear 0.15s both;
+    animation: sweep-beam 1.6s linear 0.15s backwards;
 }
 
 @keyframes sweep-beam {
@@ -746,7 +746,7 @@ In `ai.templ`:
 }
 
 .scenes [data-scene='pulse'].is-on .pulse-cell::before {
-    animation: pulse-breath 1.5s ease-in-out calc(var(--i, 0) * 0.18s) both;
+    animation: pulse-breath 1.5s ease-in-out calc(var(--i, 0) * 0.18s) backwards;
 }
 
 @keyframes pulse-breath {
@@ -1041,11 +1041,11 @@ On the same WhatsApp link in that fragment, add `rel="noopener"` next to `target
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .touch-dot-a { animation: touch-a 0.75s cubic-bezier(0.55, 0, 0.75, 0.2) both; }
-    .touch-dot-b { animation: touch-b 0.75s cubic-bezier(0.55, 0, 0.75, 0.2) both; }
-    .touch-ring { animation: touch-ring 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.66s both; }
-    .touch-check { stroke-dasharray: 20; animation: touch-check 0.4s ease-out 1.05s both; }
-    .touch-copy { animation: fade-in-up 0.6s ease-out 0.9s both; }
+    .touch-dot-a { animation: touch-a 0.75s cubic-bezier(0.55, 0, 0.75, 0.2) backwards; }
+    .touch-dot-b { animation: touch-b 0.75s cubic-bezier(0.55, 0, 0.75, 0.2) backwards; }
+    .touch-ring { animation: touch-ring 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.66s backwards; }
+    .touch-check { stroke-dasharray: 20; animation: touch-check 0.4s ease-out 1.05s backwards; }
+    .touch-copy { animation: fade-in-up 0.6s ease-out 0.9s backwards; }
 }
 
 @keyframes touch-a {

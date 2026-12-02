@@ -340,3 +340,107 @@
         to { opacity: 1; transform: translateY(0); }
     }
 }
+
+/* Escenas de las secciones. Sin capa a propósito: deben ganar a las utilidades de Tailwind.
+   Los estados iniciales solo aplican bajo html.scenes, que añade scenes.mts. */
+
+/* Verith: la luz revela la captura sobre su plano. */
+.sweep-cover,
+.sweep-beam {
+    display: none;
+}
+
+.scenes .sweep-cover {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.sweep-plan {
+    position: absolute;
+    inset: 0;
+    color: rgb(var(--brasa-rgb));
+    background-image:
+        linear-gradient(rgba(var(--brasa-rgb), 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--brasa-rgb), 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.sweep-plan svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+}
+
+.sweep-plan svg * {
+    vector-effect: non-scaling-stroke;
+}
+
+/* En claro el plano es una hoja de dibujo: líneas más finas y sin rellenos rosados. */
+[data-theme='light'] .sweep-plan {
+    background-image:
+        linear-gradient(rgba(var(--brasa-rgb), 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--brasa-rgb), 0.045) 1px, transparent 1px);
+}
+
+[data-theme='light'] .sweep-plan svg {
+    opacity: 0.55;
+}
+
+[data-theme='light'] .sweep-plan [fill-opacity] {
+    fill-opacity: 0.04;
+}
+
+.scenes .sweep-beam {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.sweep-beam::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: rgb(var(--light-rgb));
+    box-shadow: 0 0 18px 5px rgba(var(--halo-rgb), 0.55);
+}
+
+.scenes [data-scene='sweep'].is-on .sweep-cover {
+    transform: translateX(101%);
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+
+.scenes [data-scene='sweep'].is-on .sweep-plan {
+    transform: translateX(-101%);
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+
+.scenes [data-scene='sweep'].is-on .sweep-beam {
+    transform: translateX(100%);
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+    animation: sweep-beam 1.6s linear 0.15s backwards;
+}
+
+@keyframes sweep-beam {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scenes [data-scene] *,
+    .scenes [data-scene] *::before,
+    .scenes [data-scene] *::after,
+    .scenes [data-days] * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
