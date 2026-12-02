@@ -925,6 +925,21 @@ In `process.templ`:
 .scenes [data-days] .is-lit .day-num {
     color: var(--brasa);
 }
+/* La punta de la luz: viaja con el borde y se apaga al llegar a cada extremo. */
+.scenes [data-days] > li::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: calc(var(--f, 0) * 100%);
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 9999px;
+    background: rgb(var(--light-rgb));
+    box-shadow: 0 0 10px 3px rgba(var(--halo-rgb), 0.6);
+    opacity: min(1, calc(var(--f, 0) * (1 - var(--f, 0)) * 14));
+    pointer-events: none;
+}
 ```
 
 - [ ] **Step 3: Build, serve and verify**
