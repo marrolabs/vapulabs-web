@@ -90,7 +90,7 @@ type Token struct {
 	Kind string // "cmd", "flag", "key", "str" o "" (texto normal)
 }
 
-// Valores ficticios; la forma de la petición viene del OpenAPI de Eidos.
+// Valores ficticios. El equipo de Eidos validó este cuerpo con dry_run (2026-12-08).
 var requestLines = []string{
 	`curl -X POST "https://api.eidos.marrolabs.com/v1/invoices" \`,
 	`  -H "Authorization: Bearer eid_test_…" \`,
@@ -99,7 +99,10 @@ var requestLines = []string{
 	`  -d '{`,
 	`    "issuer_id": "iss_…",`,
 	`    "emission_point": { "establishment": "001", "point": "001" },`,
-	`    "buyer": { "id_type": "final_consumer" },`,
+	`    "buyer": {`,
+	`      "id_type": "final_consumer", "id": "9999999999999",`,
+	`      "name": "CONSUMIDOR FINAL"`,
+	`    },`,
 	`    "items": [{`,
 	`      "code": "PRB-001", "description": "Servicio de prueba",`,
 	`      "quantity": "2", "unit_price": "0.50", "discount": "0.00",`,
