@@ -11,6 +11,8 @@ type Config struct {
 	Env          string
 	ResendAPIKey string
 	ContactEmail string
+	// EidosLeadsEmail recibe las solicitudes de acceso a Eidos; vacío usa ContactEmail.
+	EidosLeadsEmail string
 }
 
 var (
@@ -25,6 +27,7 @@ func LoadConfigOnce() *Config {
 		flag.StringVar(&instance.Env, "env", "development", "Environment (development|production)")
 		flag.StringVar(&instance.ResendAPIKey, "resend-api-key", os.Getenv("RESEND_API_KEY"), "Resend API Key")
 		flag.StringVar(&instance.ContactEmail, "contact-email", os.Getenv("CONTACT_EMAIL"), "Contact Email recipient")
+		flag.StringVar(&instance.EidosLeadsEmail, "eidos-leads-email", os.Getenv("EIDOS_LEADS_EMAIL"), "Eidos access requests recipient")
 		flag.Parse()
 	})
 	return instance

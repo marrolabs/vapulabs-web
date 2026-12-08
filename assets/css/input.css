@@ -592,3 +592,74 @@
     opacity: min(1, calc(var(--f, 0) * (1 - var(--f, 0)) * 14));
     pointer-events: none;
 }
+
+/* Eidos: el panel de código es oscuro en ambos temas, como una terminal. */
+.journey {
+    background: #140e10;
+    color: #e6d8d1;
+}
+[data-theme="light"] .journey {
+    border-color: rgba(23, 13, 15, 0.12);
+}
+.journey-code {
+    white-space: pre;
+    color: #bcadac;
+}
+.journey-code:focus-visible {
+    outline: 2px solid #ff5a47;
+    outline-offset: -2px;
+}
+.tk-cmd { color: #fff1e8; font-weight: 500; }
+.tk-flag { color: #a3979a; }
+.tk-key { color: #e6d8d1; }
+.tk-str { color: #ff8a70; }
+
+/* Recorrido de un comprobante: cada paso se enciende en orden, una sola vez.
+   El hilo entre puntos crece con transform; sin JS o con movimiento reducido se ve completo. */
+.trail-step {
+    position: relative;
+}
+.trail-dot {
+    position: relative;
+    margin-top: 0.3rem;
+    height: 0.55rem;
+    width: 0.55rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: #d41f1f;
+    box-shadow: 0 0 0 3px rgba(212, 31, 31, 0.18), 0 0 12px rgba(255, 90, 71, 0.55);
+}
+/* El hilo baja desde el punto hasta el siguiente paso, aunque el texto ocupe dos líneas. */
+.trail-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: calc(0.275rem - 0.5px);
+    top: 1.15rem;
+    bottom: -0.65rem;
+    width: 1px;
+    background: linear-gradient(rgba(255, 90, 71, 0.6), rgba(255, 90, 71, 0.15));
+    transform-origin: top;
+}
+.trail-step:nth-child(1) { --i: 0; }
+.trail-step:nth-child(2) { --i: 1; }
+.trail-step:nth-child(3) { --i: 2; }
+.trail-step:nth-child(4) { --i: 3; }
+
+html.scenes [data-scene="trail"] .trail-step {
+    opacity: 0;
+    transform: translateY(6px);
+}
+html.scenes [data-scene="trail"] .trail-step::before {
+    transform: scaleY(0);
+}
+html.scenes [data-scene="trail"].is-on .trail-step {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition-delay: calc(0.4s + var(--i) * 0.6s);
+}
+html.scenes [data-scene="trail"].is-on .trail-step::before {
+    transform: none;
+    transition: transform 0.5s ease;
+    transition-delay: calc(0.7s + var(--i) * 0.6s);
+}
