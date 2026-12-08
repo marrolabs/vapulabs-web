@@ -1,0 +1,26 @@
+package pages
+
+import (
+	"github.com/nelsonmarro/vapulabs-web/templates"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/eidos"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/header"
+)
+
+templ EidosPage() {
+	@templates.MainLayout("Eidos — API de facturación electrónica SRI | Marro Labs") {
+		@header.Header()
+		<main data-signals='{"nombre": "", "empresa": "", "ruc": "", "email": "", "telefono": "", "licencia": "", "sistema": "", "volumen": "", "mensaje": "", "sending": false}'>
+			@eidos.Hero()
+			@eidos.ReceiptsSection()
+			@eidos.FeaturesSection()
+			@eidos.LicensesSection()
+			@eidos.Questions()
+			@eidos.Support()
+			@eidos.Access()
+		</main>
+		@footer.Footer()
+		@contact.WhatsAppFloat()
+	}
+}

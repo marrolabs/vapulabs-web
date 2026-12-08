@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/nelsonmarro/vapulabs-web/internal/catalog"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/eidos"
 )
 
 // Sección de la home: producto destacado + enlace al catálogo.
@@ -13,6 +14,9 @@ templ Products() {
 			<div class="container mx-auto px-6">
 				@brand.SectionHeader("Productos", catalog.Products[0].Headline, catalog.Products[0].Summary)
 				@ProductShowcase(catalog.Products[0])
+				<div class="mt-20">
+					@eidos.DevCard("Para desarrolladores · API REST")
+				</div>
 				@brand.SeeAll("/productos", "Ver todos los productos")
 			</div>
 		</section>

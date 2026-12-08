@@ -18,6 +18,7 @@ func TestResponseHeaders(t *testing.T) {
 	for _, tt := range []struct{ path, wantType, wantEncoding, wantCache string }{
 		{"/", "text/html", "gzip", ""},
 		{"/proyectos", "text/html", "gzip", ""},
+		{"/productos/eidos", "text/html", "gzip", ""},
 		{"/no-existe", "text/plain", "gzip", ""},
 		{"/static/fonts/geist.woff2", "font/woff2", "", "max-age=31536000"},
 		{"/static/img/favicons/favicon.svg", "image/svg+xml", "gzip", "max-age=604800"},

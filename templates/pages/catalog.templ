@@ -5,6 +5,7 @@ import (
 	"github.com/nelsonmarro/vapulabs-web/templates"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
+	"github.com/nelsonmarro/vapulabs-web/templates/components/eidos"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/header"
 	"github.com/nelsonmarro/vapulabs-web/templates/components/portfolio"
@@ -17,12 +18,21 @@ templ ProductsPage() {
 		<main>
 			@brand.PageIntro("Productos", "Software propio, listo para usar.", "Productos que diseñamos, mantenemos y mejoramos de forma continua, con el mismo estándar que aplicamos en los proyectos de nuestros clientes.")
 			<div class="container mx-auto px-6 pb-8 space-y-28">
-				for _, p := range catalog.Products {
-					<article id={ p.Slug }>
-						<h2 class="text-2xl md:text-3xl font-semibold text-fg mb-10 max-w-3xl reveal">{ p.Headline }</h2>
-						@products.ProductShowcase(p)
-					</article>
-				}
+				<div>
+					<p class="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle mb-8 reveal">Para negocios</p>
+					<div class="space-y-28">
+						for _, p := range catalog.Products {
+							<article id={ p.Slug }>
+								<h2 class="text-2xl md:text-3xl font-semibold text-fg mb-10 max-w-3xl reveal">{ p.Headline }</h2>
+								@products.ProductShowcase(p)
+							</article>
+						}
+					</div>
+				</div>
+				<div id="desarrolladores">
+					<p class="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle mb-8 reveal">Para desarrolladores</p>
+					@eidos.DevCard("API REST · SRI Ecuador")
+				</div>
 			</div>
 			@ctaBand("¿Necesitas algo que no está en el catálogo?", "Construimos software a medida y soluciones con IA para tu caso.")
 		</main>

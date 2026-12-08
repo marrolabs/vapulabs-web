@@ -10,6 +10,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/nelsonmarro/vapulabs-web/internal/web/handlers"
+	"github.com/nelsonmarro/vapulabs-web/internal/web/services"
 )
 
 func (s *Server) getRoutes() http.Handler {
@@ -35,6 +36,10 @@ func (s *Server) getRoutes() http.Handler {
 	catalogHandler := handlers.NewCatalogHandler()
 	mux.Get("/productos", catalogHandler.ServeProducts)
 	mux.Get("/proyectos", catalogHandler.ServeProjects)
+
+	eidosHandler := handlers.NewEidosHandler(services.NewEmailService(s.Config), s.ErrorLog)
+	mux.Get("/productos/eidos", eidosHandler.ServePage)
+	mux.Post("/productos/eidos/acceso", eidosHandler.HandleAccess)
 
 	productHandler := handlers.NewProductHandler()
 	mux.Get("/products/{id}", productHandler.ServeHTTP)
