@@ -1,4 +1,4 @@
-module github.com/nelsonmarro/vapulabs-web
+module github.com/marrolabs/vapulabs-web
 
 go 1.25.5
 

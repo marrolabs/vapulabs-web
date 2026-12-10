@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nelsonmarro/vapulabs-web/config"
+	"github.com/marrolabs/vapulabs-web/config"
 )
 
 func TestContactHTMLEscapesVisitorInput(t *testing.T) {

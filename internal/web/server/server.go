@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/nelsonmarro/vapulabs-web/config"
-	"github.com/nelsonmarro/vapulabs-web/internal/web/handlers"
-	"github.com/nelsonmarro/vapulabs-web/internal/web/services"
+	"github.com/marrolabs/vapulabs-web/config"
+	"github.com/marrolabs/vapulabs-web/internal/web/handlers"
+	"github.com/marrolabs/vapulabs-web/internal/web/services"
 )
 
 type Server struct {

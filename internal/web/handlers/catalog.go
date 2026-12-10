@@ -3,7 +3,7 @@ package handlers
 import (
 	"net/http"
 
-	"github.com/nelsonmarro/vapulabs-web/templates/pages"
+	"github.com/marrolabs/vapulabs-web/templates/pages"
 )
 
 // CatalogHandler serves the products and projects listing pages.

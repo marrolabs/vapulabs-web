@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/nelsonmarro/vapulabs-web/internal/web/services"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
+	"github.com/marrolabs/vapulabs-web/internal/web/services"
+	"github.com/marrolabs/vapulabs-web/templates/components/contact"
 	"github.com/starfederation/datastar-go/datastar"
 )
 

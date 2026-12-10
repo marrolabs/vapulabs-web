@@ -5,7 +5,7 @@ import (
 	"html"
 	"strings"
 
-	"github.com/nelsonmarro/vapulabs-web/config"
+	"github.com/marrolabs/vapulabs-web/config"
 	"github.com/resend/resend-go/v2"
 )
 

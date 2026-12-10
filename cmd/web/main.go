@@ -4,8 +4,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/nelsonmarro/vapulabs-web/config"
-	"github.com/nelsonmarro/vapulabs-web/internal/web/server"
+	"github.com/marrolabs/vapulabs-web/config"
+	"github.com/marrolabs/vapulabs-web/internal/web/server"
 )
 
 func main() {

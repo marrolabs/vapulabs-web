@@ -10,7 +10,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import (
 	"fmt"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+	"github.com/marrolabs/vapulabs-web/templates/components/brand"
 )
 
 const fieldClass = "w-full bg-bg border border-fg/15 rounded-lg px-4 py-3 text-fg focus:outline-none focus:border-marro-red focus:ring-1 focus:ring-marro-red transition-all placeholder:text-fg-subtle"

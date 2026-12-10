@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/products"
-	"github.com/nelsonmarro/vapulabs-web/templates/pages"
+	"github.com/marrolabs/vapulabs-web/templates/components/products"
+	"github.com/marrolabs/vapulabs-web/templates/pages"
 	"github.com/starfederation/datastar-go/datastar"
 )
 

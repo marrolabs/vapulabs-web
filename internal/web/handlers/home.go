@@ -4,7 +4,7 @@ package handlers
 import (
 	"net/http"
 
-	"github.com/nelsonmarro/vapulabs-web/templates/pages"
+	"github.com/marrolabs/vapulabs-web/templates/pages"
 )
 
 type HomeHandler struct{}
