@@ -9,8 +9,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/nelsonmarro/vapulabs-web/internal/web/handlers"
-	"github.com/nelsonmarro/vapulabs-web/internal/web/services"
+	"github.com/marrolabs/vapulabs-web/internal/web/handlers"
+	"github.com/marrolabs/vapulabs-web/internal/web/services"
 )
 
 func (s *Server) getRoutes() http.Handler {

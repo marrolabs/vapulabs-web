@@ -17,16 +17,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nelsonmarro/vapulabs-web.git"
+    "url": "git+https://github.com/marrolabs/vapulabs-web.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/nelsonmarro/vapulabs-web/issues"
+    "url": "https://github.com/marrolabs/vapulabs-web/issues"
   },
-  "homepage": "https://github.com/nelsonmarro/vapulabs-web#readme",
+  "homepage": "https://github.com/marrolabs/vapulabs-web#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.18",
     "@tailwindcss/postcss": "^4.1.18",

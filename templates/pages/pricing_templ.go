@@ -9,10 +9,10 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
-	"github.com/nelsonmarro/vapulabs-web/templates"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/header"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/products"
+	"github.com/marrolabs/vapulabs-web/templates"
+	"github.com/marrolabs/vapulabs-web/templates/components/footer"
+	"github.com/marrolabs/vapulabs-web/templates/components/header"
+	"github.com/marrolabs/vapulabs-web/templates/components/products"
 )
 
 func Pricing(title, basicMonthly, basicAnnual, pymeMonthly, pymeAnnual, corpMonthly, corpAnnual string) templ.Component {

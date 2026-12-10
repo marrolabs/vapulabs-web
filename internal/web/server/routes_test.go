@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nelsonmarro/vapulabs-web/config"
+	"github.com/marrolabs/vapulabs-web/config"
 )
 
 func TestResponseHeaders(t *testing.T) {

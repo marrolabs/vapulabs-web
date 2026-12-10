@@ -9,15 +9,15 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
-	"github.com/nelsonmarro/vapulabs-web/internal/catalog"
-	"github.com/nelsonmarro/vapulabs-web/templates"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/eidos"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/footer"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/header"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/portfolio"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/products"
+	"github.com/marrolabs/vapulabs-web/internal/catalog"
+	"github.com/marrolabs/vapulabs-web/templates"
+	"github.com/marrolabs/vapulabs-web/templates/components/brand"
+	"github.com/marrolabs/vapulabs-web/templates/components/contact"
+	"github.com/marrolabs/vapulabs-web/templates/components/eidos"
+	"github.com/marrolabs/vapulabs-web/templates/components/footer"
+	"github.com/marrolabs/vapulabs-web/templates/components/header"
+	"github.com/marrolabs/vapulabs-web/templates/components/portfolio"
+	"github.com/marrolabs/vapulabs-web/templates/components/products"
 )
 
 func ProductsPage() templ.Component {

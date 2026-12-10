@@ -9,8 +9,8 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
-	"github.com/nelsonmarro/vapulabs-web/internal/catalog"
-	"github.com/nelsonmarro/vapulabs-web/templates/components/brand"
+	"github.com/marrolabs/vapulabs-web/internal/catalog"
+	"github.com/marrolabs/vapulabs-web/templates/components/brand"
 	"strings"
 )
 

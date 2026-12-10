@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nelsonmarro/vapulabs-web/internal/web/services"
+	"github.com/marrolabs/vapulabs-web/internal/web/services"
 )
 
 type fakeAccessSender struct {

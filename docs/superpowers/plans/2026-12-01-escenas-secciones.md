@@ -1100,7 +1100,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/nelsonmarro/vapulabs-web/templates/components/contact"
+	"github.com/marrolabs/vapulabs-web/templates/components/contact"
 )
 
 func TestPreviewSuccess(t *testing.T) {
